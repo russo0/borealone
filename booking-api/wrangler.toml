@@ -5,10 +5,17 @@ workers_dev = false
 
 routes = [
   { pattern = "borealone.com/api/booking-request", zone_name = "borealone.com" },
-  { pattern = "www.borealone.com/api/booking-request", zone_name = "borealone.com" }
+  { pattern = "www.borealone.com/api/booking-request", zone_name = "borealone.com" },
+  { pattern = "borealone.com/api/tour-availability", zone_name = "borealone.com" },
+  { pattern = "www.borealone.com/api/tour-availability", zone_name = "borealone.com" }
 ]
 
 [vars]
 BOOKING_RECIPIENT = "info@borealone.com"
 BOOKING_FROM = "Boreal One Bookings <bookings@borealone.com>"
+
+[[d1_databases]]
+binding = "TOUR_CALENDAR_DB"
+database_name = "borealone-tour-calendar"
+database_id = "11d26275-29dc-4ddf-9c58-7b24f4538848"
 

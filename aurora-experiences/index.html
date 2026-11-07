@@ -260,7 +260,7 @@ Chasing</h1>
                 <div class="text-center max-w-2xl mx-auto">
                     <p id="calendar-eyebrow" class="text-aurora text-xs font-bold tracking-[0.18em] uppercase mb-4">Request a preferred date</p>
                     <h2 id="calendar-title" class="text-3xl md:text-4xl font-light text-white tracking-tight mb-4">Choose the night that suits your visit.</h2>
-                    <p id="calendar-desc" class="text-gray-400 text-sm md:text-base leading-relaxed">Every future date can be requested. It does not mean the tour is available or confirmed. I will personally check the forecast, route, and availability before anything is booked.</p>
+                    <p id="calendar-desc" class="text-gray-400 text-sm md:text-base leading-relaxed">Crossed-out dates are unavailable. Choose another date to send a request. I will personally check the forecast, route, and availability before confirming your tour.</p>
                 </div>
 
                 <div class="mt-9 rounded-2xl border border-white/10 bg-[#090e19]/95 p-5 sm:p-7 md:p-8 shadow-2xl">
@@ -273,6 +273,7 @@ Chasing</h1>
                             </div>
                             <div id="calendar-weekdays" class="grid grid-cols-7 gap-1 mb-2 text-center text-[11px] font-semibold uppercase tracking-wide text-gray-500"></div>
                             <div id="calendar-grid" class="grid grid-cols-7 gap-1"></div>
+                            <p id="calendar-status" class="mt-4 text-xs leading-relaxed text-gray-400" role="status">Checking dates...</p>
                         </div>
 
                         <div class="rounded-xl border border-white/10 bg-black/15 p-5 flex flex-col">
@@ -301,6 +302,7 @@ Chasing</h1>
         <p id="footer-rights" class="text-xs text-gray-600">© 2026 Boreal One AB. Registered in Sweden. All rights reserved.</p>
     </footer>
 
+    <script src="../book/shared/tour-availability.js"></script>
     <script>
         const translations = {
             en: {
@@ -403,7 +405,8 @@ Chasing</h1>
                 noticeReschedule: "We monitor the forecast before departure. If there is no reasonable, safe opportunity, we cancel the session or chase rather than sending you out for a poor night. We will offer the next suitable date during your stay, subject to availability.",
                 calendarEyebrow: "Request a preferred date",
                 calendarTitle: "Choose the night that suits your visit.",
-                calendarDesc: "Every future date can be requested. It does not mean the tour is available or confirmed. I will personally check the forecast, route, and availability before anything is booked.",
+                calendarDesc: "Crossed-out dates are unavailable. Choose another date to send a request. I will personally check the forecast, route, and availability before confirming your tour.",
+                calendarLoading: "Checking dates...", calendarError: "We could not check the dates. Please reload the page or email info@borealone.com.", calendarUnavailable: "Unavailable",
                 calendarPrevious: "Previous month",
                 calendarNext: "Next month",
                 calendarExperienceLabel: "Choose a tour length",
@@ -517,7 +520,8 @@ Chasing</h1>
                 noticeReschedule: "Vi följer prognosen före avresa. Om det inte finns en rimlig och säker möjlighet ställer vi in fotograferingen eller turen i stället för att skicka ut er på en dålig kväll. Vi erbjuder nästa lämpliga datum under din vistelse, i mån av tillgänglighet.",
                 calendarEyebrow: "Begär ett önskat datum",
                 calendarTitle: "Välj den kväll som passar ditt besök.",
-                calendarDesc: "Alla kommande datum kan förfrågas. Det betyder inte att turen är tillgänglig eller bekräftad. Jag kontrollerar personligen prognosen, rutten och tillgängligheten innan något bokas.",
+                calendarDesc: "Överstrukna datum är inte tillgängliga. Välj ett annat datum för din förfrågan. Jag kontrollerar personligen prognosen, rutten och tillgängligheten innan turen bekräftas.",
+                calendarLoading: "Kontrollerar datum...", calendarError: "Datumen kunde inte kontrolleras. Ladda om sidan eller mejla info@borealone.com.", calendarUnavailable: "Inte tillgängligt",
                 calendarPrevious: "Föregående månad",
                 calendarNext: "Nästa månad",
                 calendarExperienceLabel: "Välj turens längd",
@@ -631,7 +635,8 @@ Chasing</h1>
                 noticeReschedule: "Acompanhamos a previsão antes da saída. Se não houver uma possibilidade segura e razoável, cancelamos a sessão ou a caçada em vez de levar você para uma noite ruim. Ofereceremos a próxima data adequada durante sua estadia, sujeito à disponibilidade.",
                 calendarEyebrow: "Solicite uma data preferida",
                 calendarTitle: "Escolha a noite que combina com a sua visita.",
-                calendarDesc: "Todas as datas futuras podem ser solicitadas. Isso não significa que o tour está disponível ou confirmado. Vou verificar pessoalmente a previsão, a rota e a disponibilidade antes de qualquer reserva.",
+                calendarDesc: "As datas riscadas estão indisponíveis. Escolha outro dia para enviar uma solicitação. Vou verificar pessoalmente a previsão, a rota e a disponibilidade antes de confirmar seu tour.",
+                calendarLoading: "Conferindo datas...", calendarError: "Não foi possível conferir as datas. Recarregue a página ou envie um e-mail para info@borealone.com.", calendarUnavailable: "Indisponível",
                 calendarPrevious: "Mês anterior",
                 calendarNext: "Próximo mês",
                 calendarExperienceLabel: "Escolha a duração do tour",
@@ -793,6 +798,8 @@ Chasing</h1>
         let selectedRequestDate = '';
         let selectedRequestExperience = '';
         let selectedRequestStay = '';
+        const tourAvailability = window.borealTourAvailability;
+        document.addEventListener('boreal:tour-availability', renderRequestCalendar);
 
         function localDateKey(date) {
             const year = date.getFullYear();
@@ -833,6 +840,9 @@ Chasing</h1>
             const monthFormatter = new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric' });
             const weekdayFormatter = new Intl.DateTimeFormat(locale, { weekday: 'short' });
             const dateFormatter = new Intl.DateTimeFormat(locale, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+            if (selectedRequestDate && (tourAvailability.isBlocked(selectedRequestDate) || selectedRequestDate < localDateKey(today))) selectedRequestDate = '';
+            document.getElementById('calendar-status').textContent = tourAvailability.status === 'loading'
+                ? content.calendarLoading : tourAvailability.status === 'error' ? content.calendarError : '';
 
             requestCalendarMonthLabel.textContent = monthFormatter.format(monthStart);
             requestCalendarPrevious.setAttribute('aria-label', content.calendarPrevious);
@@ -862,22 +872,26 @@ Chasing</h1>
                 const date = new Date(monthStart.getFullYear(), monthStart.getMonth(), day);
                 const key = localDateKey(date);
                 const isPast = date.getTime() < today.getTime();
+                const isBlocked = tourAvailability.isBlocked(key);
+                const isDisabled = isPast || isBlocked || tourAvailability.status !== 'ready';
                 const isSelected = key === selectedRequestDate;
                 const isToday = key === localDateKey(today);
                 const button = document.createElement('button');
                 button.type = 'button';
                 button.textContent = String(day);
-                button.disabled = isPast;
-                button.setAttribute('aria-label', dateFormatter.format(date));
+                button.disabled = isDisabled;
+                button.setAttribute('aria-label', `${dateFormatter.format(date)}${isBlocked ? `: ${content.calendarUnavailable}` : ''}`);
                 button.setAttribute('aria-pressed', String(isSelected));
-                button.className = isPast
+                button.className = isBlocked
+                    ? 'h-10 rounded-lg border border-white/10 text-sm text-gray-500 line-through cursor-not-allowed'
+                    : isDisabled
                     ? 'h-10 rounded-lg text-sm text-gray-700 cursor-not-allowed'
                     : isSelected
                         ? 'h-10 rounded-lg border border-aurora bg-aurora text-sm font-bold text-gray-950 shadow-sm'
                         : isToday
                             ? 'h-10 rounded-lg border border-aurora/60 bg-aurora/10 text-sm font-semibold text-aurora transition hover:bg-aurora/20'
                             : 'h-10 rounded-lg border border-transparent text-sm text-gray-200 transition hover:border-gray-600 hover:bg-white/5';
-                if (!isPast) {
+                if (!isDisabled) {
                     button.addEventListener('click', () => {
                         selectedRequestDate = key;
                         renderRequestCalendar();
@@ -886,7 +900,7 @@ Chasing</h1>
                 requestCalendarGrid.appendChild(button);
             }
 
-            const hasSelection = Boolean(selectedRequestDate && selectedRequestExperience);
+            const hasSelection = Boolean(selectedRequestDate && selectedRequestExperience && tourAvailability.status === 'ready');
             requestCalendarSelection.textContent = hasSelection
                 ? content.calendarSelection
                     .replace('{date}', new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(`${selectedRequestDate}T12:00:00`)))
@@ -929,7 +943,8 @@ Chasing</h1>
                     selectedRequestStay = link.dataset.requestStay;
                 });
             });
-            requestCalendarContinue.addEventListener('click', () => {
+            requestCalendarContinue.addEventListener('click', async () => {
+                try { await tourAvailability.load(); } catch { return; }
                 if (!selectedRequestDate || !selectedRequestExperience) return;
                 const parameters = new URLSearchParams({
                     date: selectedRequestDate,
@@ -939,6 +954,7 @@ Chasing</h1>
                 if (selectedRequestStay) parameters.set('stay', selectedRequestStay);
                 window.location.href = `../book/aurora-request/?${parameters.toString()}`;
             });
+            tourAvailability.load().catch(() => {});
         }
 
         window.addEventListener('DOMContentLoaded', () => {

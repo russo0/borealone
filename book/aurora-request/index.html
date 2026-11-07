@@ -96,7 +96,8 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                         <label class="block">
                             <span id="date-label" class="block text-sm font-semibold text-white mb-2">Preferred date</span>
-                            <input id="date" name="date" type="date" required class="w-full rounded-xl border border-gray-700 bg-black/25 px-4 py-3 text-sm text-white outline-none transition focus:border-aurora focus:ring-2 focus:ring-aurora/20">
+                            <input id="date" name="date" type="date" required aria-describedby="date-availability" class="w-full rounded-xl border border-gray-700 bg-black/25 px-4 py-3 text-sm text-white outline-none transition focus:border-aurora focus:ring-2 focus:ring-aurora/20">
+                            <span id="date-availability" role="status" class="block mt-2 text-xs leading-relaxed text-amber-200"></span>
                         </label>
                         <label class="block">
                             <span id="guests-label" class="block text-sm font-semibold text-white mb-2">Number of guests</span>
@@ -165,7 +166,7 @@
 
                     <div class="pt-1">
                         <div class="cf-turnstile mb-5" data-sitekey="0x4AAAAAAFhnEy_2E_MPpT78" data-theme="dark" data-callback="onTurnstileSuccess" data-expired-callback="onTurnstileExpired"></div>
-                        <button id="submit-button" type="submit" class="w-full inline-flex items-center justify-center rounded-xl bg-white px-6 py-3.5 text-sm font-bold text-gray-950 shadow-lg transition hover:bg-gray-200">Send request</button>
+                        <button id="submit-button" type="submit" disabled class="w-full inline-flex items-center justify-center rounded-xl bg-white px-6 py-3.5 text-sm font-bold text-gray-950 shadow-lg transition hover:bg-gray-200 disabled:opacity-50 disabled:cursor-not-allowed">Send request</button>
                         <p id="form-note" class="mt-4 text-center text-xs leading-relaxed text-gray-500">Your request is sent directly and no payment is taken at this stage.</p>
                     </div>
 
@@ -185,9 +186,11 @@
         <p id="footer" class="text-xs text-gray-600">© 2026 Boreal One AB. Private Aurora experiences in Swedish Lapland.</p>
     </footer>
 
+    <script src="../shared/tour-availability.js"></script>
     <script>
         const translations = {
             en: {
+                dateUnavailable: 'This date is unavailable. Please choose another night.', availabilityLoading: 'Checking dates...', availabilityError: 'We could not check the dates. Please reload the page or email info@borealone.com.',
                 back: '← Private Aurora Chasing', eyebrow: 'Private Aurora Chasing', title: 'Request your private night.',
                 intro: 'Tell us a little about your visit. I will check the forecast, route, and availability personally before confirming anything.',
                 howTitle: 'This is a request, not an instant booking.', howText: 'After you send it, I will confirm whether the night is suitable and available. If it is, I will contact you with the final details and a secure payment link.',
@@ -196,6 +199,7 @@
                 terms: 'I understand this is a request only. Aurora visibility and weather cannot be guaranteed, and no payment is requested until the details are confirmed.', submit: 'Send request', sending: 'Sending request...', formNote: 'Your request is sent directly and no payment is taken at this stage.', error: 'Please complete the required fields and confirm that you understand the request terms.', verificationError: 'Please complete the verification before sending your request.', deliveryError: 'Your request could not be sent right now. Please try again shortly or email info@borealone.com.', success: 'Thank you. Your request was received. I will personally check the conditions and contact you shortly.', noticeTitle: 'Before you request a date', notice: 'The start time is confirmed on the day, usually between 16:00 and 20:00. If the forecast does not offer a reasonable and safe opportunity, the tour is cancelled or moved to the next suitable night during your stay, subject to availability.', footer: '© 2026 Boreal One AB. Private Aurora experiences in Swedish Lapland.'
             },
             sv: {
+                dateUnavailable: 'Datumet är inte tillgängligt. Välj en annan kväll.', availabilityLoading: 'Kontrollerar datum...', availabilityError: 'Datumen kunde inte kontrolleras. Ladda om sidan eller mejla info@borealone.com.',
                 back: '← Privat norrskenstur', eyebrow: 'Privat norrskenstur', title: 'Förfrågan om en privat kväll.',
                 intro: 'Berätta lite om ditt besök. Jag kontrollerar prognosen, rutten och tillgängligheten personligen innan något bekräftas.',
                 howTitle: 'Detta är en förfrågan, inte en direktbokning.', howText: 'Efter att du skickat förfrågan bekräftar jag om kvällen är lämplig och tillgänglig. Om den är det kontaktar jag dig med slutliga detaljer och en säker betalningslänk.',
@@ -204,6 +208,7 @@
                 terms: 'Jag förstår att detta endast är en förfrågan. Norrskenets synlighet och väder kan inte garanteras, och ingen betalning begärs förrän detaljerna har bekräftats.', submit: 'Skicka förfrågan', sending: 'Skickar förfrågan...', formNote: 'Din förfrågan skickas direkt och ingen betalning tas i detta steg.', error: 'Fyll i de obligatoriska fälten och bekräfta att du förstår villkoren för förfrågan.', verificationError: 'Slutför verifieringen innan du skickar förfrågan.', deliveryError: 'Din förfrågan kunde inte skickas just nu. Försök igen om en stund eller mejla info@borealone.com.', success: 'Tack. Din förfrågan har tagits emot. Jag kontrollerar personligen förhållandena och kontaktar dig snart.', noticeTitle: 'Innan du ber om ett datum', notice: 'Starttiden bekräftas samma dag, vanligtvis mellan 16.00 och 20.00. Om prognosen inte ger en rimlig och säker möjlighet ställs turen in eller flyttas till nästa lämpliga kväll under din vistelse, i mån av tillgänglighet.', footer: '© 2026 Boreal One AB. Privata norrskensupplevelser i svenska Lappland.'
             },
             pt: {
+                dateUnavailable: 'Esta data está indisponível. Escolha outra noite.', availabilityLoading: 'Conferindo datas...', availabilityError: 'Não foi possível conferir as datas. Recarregue a página ou envie um e-mail para info@borealone.com.',
                 back: '← Caçadas Privativas de Aurora', eyebrow: 'Caçadas Privativas de Aurora', title: 'Solicite sua noite privativa.',
                 intro: 'Conte um pouco sobre a sua visita. Vou verificar pessoalmente a previsão, a rota e a disponibilidade antes de confirmar qualquer coisa.',
                 howTitle: 'Isto é uma solicitação, não uma reserva imediata.', howText: 'Depois que você enviar, confirmarei se a noite é adequada e está disponível. Se estiver, entrarei em contato com os detalhes finais e um link seguro para pagamento.',
@@ -235,10 +240,24 @@
                 button.classList.toggle('border-transparent', !active);
                 button.setAttribute('aria-pressed', active);
             });
-            localStorage.setItem('borealOneLanguage', language);
+            try { localStorage.setItem('borealOneLanguage', language); } catch { /* Language selection works without storage. */ }
+            updateDateAvailability();
         }
 
+        const tourAvailability = window.borealTourAvailability;
+        let sendingRequest = false;
         const dateInput = document.getElementById('date');
+        function updateDateAvailability() {
+            const content = translations[currentLanguage];
+            const blocked = tourAvailability.isBlocked(dateInput.value);
+            dateInput.setCustomValidity(blocked ? content.dateUnavailable : '');
+            document.getElementById('date-availability').textContent = tourAvailability.status === 'loading'
+                ? content.availabilityLoading : tourAvailability.status === 'error' ? content.availabilityError : blocked ? content.dateUnavailable : '';
+            document.getElementById('submit-button').disabled = sendingRequest || tourAvailability.status !== 'ready' || blocked;
+        }
+        document.addEventListener('boreal:tour-availability', updateDateAvailability);
+        dateInput.addEventListener('input', updateDateAvailability);
+        dateInput.addEventListener('change', updateDateAvailability);
         const today = new Date();
         const localToday = new Date(today.getFullYear(), today.getMonth(), today.getDate());
         const minimumDate = [
@@ -272,6 +291,9 @@
             const content = translations[currentLanguage];
             error.classList.add('hidden');
             success.classList.add('hidden');
+            if (sendingRequest) return;
+            updateDateAvailability();
+            if (tourAvailability.status !== 'ready' || tourAvailability.isBlocked(dateInput.value)) return;
             if (!form.checkValidity() || !document.getElementById('terms').checked) {
                 error.textContent = content.error;
                 error.classList.remove('hidden');
@@ -286,6 +308,7 @@
                 return;
             }
 
+            sendingRequest = true;
             submitButton.disabled = true;
             submitButton.textContent = content.sending;
             submitButton.classList.add('cursor-wait', 'opacity-70');
@@ -308,24 +331,32 @@
                 })
             })
                 .then(async response => {
-                    if (!response.ok) throw new Error('Request failed');
-                    return response.json();
+                    const result = await response.json().catch(() => null);
+                    if (!response.ok || !result?.ok) {
+                        const failure = new Error('Request failed');
+                        failure.code = result?.code;
+                        throw failure;
+                    }
+                    return result;
                 })
                 .then(result => {
                     if (!result.ok) throw new Error('Request failed');
                     form.reset();
-                    window.borealTurnstileToken = '';
-                    if (window.turnstile) window.turnstile.reset();
                     success.textContent = content.success;
                     success.classList.remove('hidden');
                     success.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
                 })
-                .catch(() => {
-                    error.textContent = content.deliveryError;
+                .catch(failure => {
+                    error.textContent = failure.code === 'DATE_UNAVAILABLE' ? content.dateUnavailable
+                        : failure.code === 'AVAILABILITY_UNAVAILABLE' ? content.availabilityError : content.deliveryError;
                     error.classList.remove('hidden');
+                    if (failure.code === 'DATE_UNAVAILABLE') tourAvailability.load().catch(() => {});
                 })
                 .finally(() => {
-                    submitButton.disabled = false;
+                    sendingRequest = false;
+                    window.borealTurnstileToken = '';
+                    if (window.turnstile) window.turnstile.reset();
+                    updateDateAvailability();
                     submitButton.textContent = content.submit;
                     submitButton.classList.remove('cursor-wait', 'opacity-70');
                 });
@@ -336,6 +367,7 @@
         const savedLanguage = localStorage.getItem('borealOneLanguage');
         const browserLanguage = navigator.language.split('-')[0];
         setLanguage(supportedLanguages.has(requestedLanguage) ? requestedLanguage : (savedLanguage && supportedLanguages.has(savedLanguage) ? savedLanguage : (supportedLanguages.has(browserLanguage) ? browserLanguage : 'en')));
+        tourAvailability.load().catch(() => {});
     </script>
 </body>
 </html>

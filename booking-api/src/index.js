@@ -1,4 +1,5 @@
 import { validateStayRequest, stayOwnerEmail, stayGuestEmail, stayGuestSubject } from './stay-request.js';
+import { blockedTourDates, tourDateBlocked } from './tour-availability.js';
 
 const ALLOWED_ORIGINS = new Set([
   'https://borealone.com',
@@ -18,7 +19,7 @@ const LOCATIONS = new Set([
 function corsHeaders(origin) {
   return {
     'Access-Control-Allow-Origin': origin,
-    'Access-Control-Allow-Methods': 'POST, OPTIONS',
+    'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type',
     'Access-Control-Max-Age': '86400',
     'Vary': 'Origin'
@@ -192,6 +193,18 @@ async function sendEmail(apiKey, email) {
 export default {
   async fetch(request, env) {
     const origin = request.headers.get('Origin');
+    if (new URL(request.url).pathname === '/api/tour-availability') {
+      if (origin && !ALLOWED_ORIGINS.has(origin)) return new Response('Forbidden', { status: 403 });
+      const responseOrigin = origin || 'https://borealone.com';
+      if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: corsHeaders(responseOrigin) });
+      if (request.method !== 'GET') return json({ ok: false, error: 'Method not allowed' }, 405, responseOrigin);
+      try {
+        return json({ ok: true, blockedDates: await blockedTourDates(env) }, 200, responseOrigin);
+      } catch {
+        console.error('Unable to read tour availability');
+        return json({ ok: false, code: 'AVAILABILITY_UNAVAILABLE' }, 503, responseOrigin);
+      }
+    }
     if (!origin || !ALLOWED_ORIGINS.has(origin)) {
       return new Response('Forbidden', { status: 403 });
     }
@@ -229,6 +242,17 @@ export default {
     const booking = isStay ? validateStayRequest(payload) : validateRequest(payload);
     if (!booking) {
       return json({ ok: false, error: 'Invalid booking details' }, 400, origin);
+    }
+
+    if (!isStay) {
+      try {
+        if (await tourDateBlocked(env, booking.date)) {
+          return json({ ok: false, code: 'DATE_UNAVAILABLE' }, 409, origin);
+        }
+      } catch {
+        console.error('Unable to check tour availability');
+        return json({ ok: false, code: 'AVAILABILITY_UNAVAILABLE' }, 503, origin);
+      }
     }
 
     const isHuman = await verifyTurnstile(payload.turnstileToken, request, env.TURNSTILE_SECRET);

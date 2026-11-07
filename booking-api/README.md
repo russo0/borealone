@@ -2,6 +2,16 @@
 
 This Cloudflare Worker receives private Aurora Chase requests and Yellow Aurora House stay requests from `borealone.com`, verifies Turnstile, and sends a detailed email to `info@borealone.com`. It also sends the guest a receipt that makes clear the request is not a confirmed booking.
 
+## Private tour date controls
+
+See [TOURS.md](./TOURS.md) for the Portuguese operator guide. From this directory, use `npm run tours -- bloquear 27.12.2026`, `npm run tours -- liberar 27.12.2026`, or `npm run tours -- listar`. Each command uses the operator's existing Wrangler/Cloudflare login and modifies the private D1 database directly. The pinned Wrangler version is fetched from npm if needed. No admin page, write endpoint, password or token is published.
+
+The `TOUR_CALENDAR_DB` D1 binding holds a `tour_blocks` table, initialized once with `npx wrangler d1 execute borealone-tour-calendar --remote --file schema.sql --yes`. The database contains dates and creation timestamps only. Blocks apply to the departure date for all tour lengths and departure areas; house stays remain independent. Requests do not create automatic blocks. After confirming an outside booking, the operator blocks its date explicitly.
+
+`GET /api/tour-availability` is public and read-only, returning only future/current blocked dates. It and booking responses use `Cache-Control: no-store`. The calendar and request form disable blocked dates and refresh availability when returning to a tab. The server checks the primary database again before accepting a tour request, so stale pages or direct form links cannot bypass a block. Unavailable dates return `409 DATE_UNAVAILABLE` before Turnstile or email delivery. Database outages return `503 AVAILABILITY_UNAVAILABLE` and temporarily stop tour requests rather than ignoring blocks. House requests continue independently.
+
+Deploy the Worker before publishing the two updated tour pages and `book/shared/tour-availability.js`. Later date changes need only the CLI command, with no code push or Worker deployment.
+
 ## Yellow Aurora House requests
 
 The house calendar at `/yellow-aurora-house/#stay-request` selects arrival, departure, guests (1–4, including children) and pets. It opens `/book/stay-request/` with those fields prefilled. That form uses the same endpoint and existing Resend and Turnstile credentials, with `service: "stay"`. The original Aurora form is unchanged and works without a service field.
@@ -37,16 +47,18 @@ Then push the website as usual. Existing Worker routes, sending domain, recipien
    npx wrangler deploy
    ```
 
-`wrangler.toml` deploys the Worker only for these two paths:
+`wrangler.toml` deploys the Worker for these paths:
 
 - `https://borealone.com/api/booking-request`
 - `https://www.borealone.com/api/booking-request`
+- `https://borealone.com/api/tour-availability`
+- `https://www.borealone.com/api/tour-availability`
 
 The sender is `Boreal One Bookings <bookings@borealone.com>` and replies go to `info@borealone.com`. Change the two non-secret values in `wrangler.toml` if a different sender is preferred.
 
 ## Security notes
 
-- The endpoint only accepts requests that originate from Boreal One.
+- Booking submissions only accept origins from Boreal One. Availability can also be read without an Origin header and has no public write operation.
 - Turnstile is mandatory before an email is sent.
 - The Worker does not log booking details or write secrets into the repository.
-- The next version can add D1 storage and a private admin panel without changing the public form endpoint.
+- Tour blocks are changed through authenticated Cloudflare commands, never through the public Worker.

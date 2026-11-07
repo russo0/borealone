@@ -3,6 +3,7 @@ import test from 'node:test';
 import worker from '../src/index.js';
 import { validateStayRequest } from '../src/stay-request.js';
 import { addDays, propertyToday, stayNights, validStayDates } from '../../book/shared/stay-dates.mjs';
+import { calendarDatabase } from './calendar-db.mjs';
 
 const today = propertyToday();
 const stay = {
@@ -15,7 +16,7 @@ const aurora = {
   location: 'Överkalix', stay: 'Yellow Aurora House', name: 'Test Guest', email: 'guest@example.com',
   phone: '+46000000000', language: 'Português', turnstileToken: 'test-only-token'
 };
-const env = { TURNSTILE_SECRET: 'test-only', RESEND_API_KEY: 'test-only' };
+const env = { TURNSTILE_SECRET: 'test-only', RESEND_API_KEY: 'test-only', TOUR_CALENDAR_DB: calendarDatabase() };
 const post = body => new Request('https://borealone.com/api/booking-request', {
   method: 'POST', headers: { Origin: 'https://borealone.com', 'Content-Type': 'application/json' }, body: JSON.stringify(body)
 });
