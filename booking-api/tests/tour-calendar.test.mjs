@@ -47,7 +47,7 @@ test('blocked dates reject all tour lengths and locations before verification or
   const db = calendarDatabase([blockedDate]);
   context.after(() => db.sql.close());
   context.mock.method(globalThis, 'fetch', () => assert.fail('No verification or email may be sent'));
-  for (const location of ['Överkalix', 'Kiruna, selected partner date']) {
+  for (const location of ['Överkalix', 'Kiruna or another area', 'Kiruna, selected partner date']) {
     for (const experience of ['Private Aurora Chase, up to 3 hours', 'Private Aurora Chase, up to 6 hours']) {
       const response = await worker.fetch(post({ ...payload, location, experience }), { TOUR_CALENDAR_DB: db });
       assert.equal(response.status, 409);

@@ -1,0 +1,10 @@
+{
+  "name": "borealone-site",
+  "private": true,
+  "description": "Static site for borealone.com. Run `npm run build:css` after changing classes in any page.",
+  "scripts": {
+    "build:css": "tailwindcss -c tailwind.config.js -i assets/tailwind.input.css -o assets/site.css --minify",
+    "watch:css": "tailwindcss -c tailwind.config.js -i assets/tailwind.input.css -o assets/site.css --watch"
+  },
+  "devDependencies": { "tailwindcss": "3.4.17" }
+}

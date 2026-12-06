@@ -13,6 +13,8 @@ const EXPERIENCES = new Set([
 
 const LOCATIONS = new Set([
   'Överkalix',
+  'Kiruna or another area',
+  // Accepted for a while so that pages cached before the change still work.
   'Kiruna, selected partner date'
 ]);
 
@@ -69,7 +71,7 @@ function validateRequest(payload) {
 
   if (!EXPERIENCES.has(request.experience)) return null;
   if (!isValidDate(request.date)) return null;
-  if (![1, 2, 3].includes(request.guests)) return null;
+  if (![1, 2, 3, 4].includes(request.guests)) return null;
   if (!LOCATIONS.has(request.location)) return null;
   if (request.stay.length < 2 || request.name.length < 2 || request.phone.length < 5) return null;
   if (!isEmail(request.email)) return null;
