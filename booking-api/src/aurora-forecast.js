@@ -57,7 +57,8 @@ export function outlook(kpRows, cloudRows, now = new Date()) {
     if (clearest > 85) chance = 'low';
     else if (cloud <= 35) chance = kpMax >= 3 ? 'great' : kpMax >= 1.67 ? 'good' : 'possible';
     else if (cloud <= 70) chance = kpMax >= 2.67 ? 'good' : 'possible';
-    else chance = kpMax >= 4 ? 'possible' : 'low';
+    // Mostly cloudy, but a clear spell during the night is still worth a chase.
+    else chance = kpMax >= 4 || (clearest <= 30 && kpMax >= 2) ? 'possible' : 'low';
   }
   return { date: night.date, chance, kpMax, cloud, clearest };
 }

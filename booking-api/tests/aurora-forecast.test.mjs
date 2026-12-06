@@ -27,6 +27,8 @@ test('Kp from tonight only, both NOAA formats, and clouds decide the chance', as
   assert.equal(clear.chance, 'great');
   assert.equal((await auroraForecast(fetcher(100), now)).chance, 'low');
   assert.equal((await auroraForecast(fetcher(55), now)).chance, 'good');
+  const gap = async url => { if (url.includes('swpc')) return new Response(JSON.stringify(kp)); const c = clouds(95); c.properties.timeseries[3].data.instant.details.cloud_area_fraction = 5; return new Response(JSON.stringify(c)); };
+  assert.equal((await auroraForecast(gap, now)).chance, 'possible');
 });
 
 test('summer nights are reported as too bright', () => {
