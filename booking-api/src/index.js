@@ -223,7 +223,7 @@ export default {
       if (cached) return cached;
       try {
         const response = new Response(JSON.stringify(await auroraForecast()), {
-          headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=900', 'Access-Control-Allow-Origin': '*' }
+          headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=120', 'Access-Control-Allow-Origin': '*' }
         });
         if (cache) await cache.put(key, response.clone());
         return response;
