@@ -8,7 +8,6 @@ let arrival = '';
 let departure = '';
 let selecting = 'arrival';
 let month = new Date(`${today().slice(0, 7)}-01T12:00:00Z`);
-const NIGHTLY_FROM = 1200;
 let booked = new Set();
 let availability = 'loading';
 
@@ -97,7 +96,7 @@ function render() {
   }
   const nights = stayNights(arrival, departure);
   const summary = nights ? content.summary.replace('{arrival}', dateLabel(arrival, locale)).replace('{departure}', dateLabel(departure, locale)).replace('{nights}', nights === 1 ? content.oneNight : content.nights.replace('{count}', nights)) : '';
-  const extra = nights ? [content.estimate.replace('{price}', new Intl.NumberFormat(locale).format(nights * NIGHTLY_FROM)), nights < 5 ? content.fiveNights : ''].filter(Boolean).join(' ') : '';
+  const extra = nights && nights < 5 ? content.fiveNights : '';
   element('stay-summary').textContent = [summary, extra].filter(Boolean).join(' · ');
   element('stay-availability').textContent = availability === 'error' ? content.availabilityError : availability === 'ready' && booked.size ? content.booked : '';
   element('stay-instruction').textContent = nights ? '' : content[selecting === 'arrival' ? 'chooseArrival' : 'chooseDeparture'];
