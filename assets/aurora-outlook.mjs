@@ -6,22 +6,22 @@ const LIVE = 'https://www.youtube.com/watch?v=E6U2YtS_dJY';
 const locales = { en: 'en-GB', sv: 'sv-SE', pt: 'pt-BR', de: 'de-DE' };
 
 const t = {
-  en: { kicker: 'Aurora in Överkalix · live', now: 'Solar wind now', bz: 'Bz', speed: 'Speed', sky: 'Clouds tonight', clearest: 'clearest around {time} ({cloud}%)', camera: 'Live from our roof', watch: 'Watch the live camera', source: 'Updated {time} · NOAA SWPC real-time solar wind and MET Norway. Conditions change by the minute.',
+  en: { kicker: 'Aurora in Överkalix · live', now: 'Solar wind now', bz: 'Bz', speed: 'Speed', sky: 'Clouds tonight', clearest: 'clearest around {time} ({cloud}%)', camera: 'All-sky camera on our roof', watch: 'See the full image', youtube: 'Live roof camera on YouTube', source: 'Updated {time} · NOAA SWPC real-time solar wind and MET Norway. Conditions change by the minute.',
     level: { quiet: 'Quiet', active: 'Active', strong: 'Strong', unknown: 'No fresh data' },
     south: 'south for {n} min', north: 'pointing north',
     chance: { great: 'Excellent conditions right now', good: 'Good conditions tonight', possible: 'Possible, especially on the northern horizon', cloudy: 'Too cloudy tonight', bright: 'Nights are too bright', unknown: 'Checking the sky…' },
     note: { great: 'Strong solar wind coupling and clear sky: a substorm can light up the whole sky.', good: 'The solar wind is feeding energy in and there is a clear window tonight.', possible: 'At 66°N a dark, clear night often shows a band of Aurora to the north, and a substorm can always build.', cloudy: 'Heavy clouds over Överkalix. On a chase we drive to find gaps, and we tell you honestly when the night is not worth it.', bright: 'The Aurora season runs from late August to mid April.', unknown: 'Try again in a few minutes.' } },
-  sv: { kicker: 'Norrsken i Överkalix · live', now: 'Solvinden nu', bz: 'Bz', speed: 'Hastighet', sky: 'Moln i kväll', clearest: 'klarast runt {time} ({cloud} %)', camera: 'Live från vårt tak', watch: 'Se livekameran', source: 'Uppdaterad {time} · NOAA SWPC realtidsdata och MET Norway. Läget ändras från minut till minut.',
+  sv: { kicker: 'Norrsken i Överkalix · live', now: 'Solvinden nu', bz: 'Bz', speed: 'Hastighet', sky: 'Moln i kväll', clearest: 'klarast runt {time} ({cloud} %)', camera: 'Allsky-kamera på vårt tak', watch: 'Se hela bilden', youtube: 'Live takkamera på YouTube', source: 'Uppdaterad {time} · NOAA SWPC realtidsdata och MET Norway. Läget ändras från minut till minut.',
     level: { quiet: 'Lugn', active: 'Aktiv', strong: 'Stark', unknown: 'Inga färska data' },
     south: 'sydlig i {n} min', north: 'pekar norrut',
     chance: { great: 'Utmärkta förhållanden just nu', good: 'Goda förhållanden i kväll', possible: 'Möjligt, särskilt vid norra horisonten', cloudy: 'För molnigt i kväll', bright: 'Nätterna är för ljusa', unknown: 'Kollar himlen…' },
     note: { great: 'Stark koppling i solvinden och klar himmel: en substorm kan lysa upp hela himlen.', good: 'Solvinden matar in energi och det finns en klar lucka i kväll.', possible: 'På 66° N visar en mörk, klar natt ofta ett norrskensband i norr, och en substorm kan alltid byggas upp.', cloudy: 'Tjocka moln över Överkalix. På en tur kör vi för att hitta luckor, och vi säger ärligt när kvällen inte är värd det.', bright: 'Norrskenssäsongen pågår från slutet av augusti till mitten av april.', unknown: 'Försök igen om några minuter.' } },
-  pt: { kicker: 'Aurora em Överkalix · ao vivo', now: 'Vento solar agora', bz: 'Bz', speed: 'Velocidade', sky: 'Nuvens hoje à noite', clearest: 'mais limpo por volta das {time} ({cloud}%)', camera: 'Ao vivo do nosso telhado', watch: 'Ver a câmera ao vivo', source: 'Atualizado às {time} · vento solar em tempo real do NOAA SWPC e MET Norway. As condições mudam a cada minuto.',
+  pt: { kicker: 'Aurora em Överkalix · ao vivo', now: 'Vento solar agora', bz: 'Bz', speed: 'Velocidade', sky: 'Nuvens hoje à noite', clearest: 'mais limpo por volta das {time} ({cloud}%)', camera: 'Câmera all-sky no nosso telhado', watch: 'Ver a imagem inteira', youtube: 'Câmera do telhado ao vivo no YouTube', source: 'Atualizado às {time} · vento solar em tempo real do NOAA SWPC e MET Norway. As condições mudam a cada minuto.',
     level: { quiet: 'Calmo', active: 'Ativo', strong: 'Forte', unknown: 'Sem dados recentes' },
     south: 'para o sul há {n} min', north: 'apontando para o norte',
     chance: { great: 'Condições excelentes agora', good: 'Boas condições hoje à noite', possible: 'Possível, principalmente no horizonte norte', cloudy: 'Nublado demais hoje', bright: 'As noites estão claras demais', unknown: 'Verificando o céu…' },
     note: { great: 'Acoplamento forte do vento solar e céu limpo: uma subtempestade pode iluminar o céu inteiro.', good: 'O vento solar está carregando energia e há uma janela de céu limpo hoje.', possible: 'A 66°N, uma noite escura e limpa costuma mostrar uma faixa de aurora ao norte, e uma subtempestade pode surgir a qualquer momento.', cloudy: 'Muitas nuvens sobre Överkalix. Numa caçada a gente dirige atrás de brechas, e avisa com sinceridade quando a noite não vale a pena.', bright: 'A temporada de aurora vai do fim de agosto até meados de abril.', unknown: 'Tente de novo em alguns minutos.' } },
-  de: { kicker: 'Polarlicht in Överkalix · live', now: 'Sonnenwind jetzt', bz: 'Bz', speed: 'Geschwindigkeit', sky: 'Wolken heute Nacht', clearest: 'am klarsten gegen {time} ({cloud} %)', camera: 'Live von unserem Dach', watch: 'Livekamera ansehen', source: 'Aktualisiert {time} · NOAA-SWPC-Echtzeitdaten und MET Norway. Die Lage ändert sich minütlich.',
+  de: { kicker: 'Polarlicht in Överkalix · live', now: 'Sonnenwind jetzt', bz: 'Bz', speed: 'Geschwindigkeit', sky: 'Wolken heute Nacht', clearest: 'am klarsten gegen {time} ({cloud} %)', camera: 'Allsky-Kamera auf unserem Dach', watch: 'Ganzes Bild ansehen', youtube: 'Live-Dachkamera auf YouTube', source: 'Aktualisiert {time} · NOAA-SWPC-Echtzeitdaten und MET Norway. Die Lage ändert sich minütlich.',
     level: { quiet: 'Ruhig', active: 'Aktiv', strong: 'Stark', unknown: 'Keine aktuellen Daten' },
     south: 'seit {n} Min. südlich', north: 'zeigt nach Norden',
     chance: { great: 'Ausgezeichnete Bedingungen jetzt', good: 'Gute Bedingungen heute Nacht', possible: 'Möglich, besonders am nördlichen Horizont', cloudy: 'Heute Nacht zu bewölkt', bright: 'Die Nächte sind zu hell', unknown: 'Wir prüfen den Himmel…' },
@@ -65,8 +65,9 @@ function render() {
   stats.className = `mt-4 grid grid-cols-2 ${stats.children.length > 3 ? 'md:grid-cols-4' : 'md:grid-cols-3'} gap-2`;
   left.append(stats, el('p', 'mt-3 text-[11px] text-gray-500', text.source.replace('{time}', hour(data.updated))));
 
+  const side = el('div', 'flex flex-col gap-2');
   const camera = el('a', 'group relative block overflow-hidden rounded-xl border border-white/10 bg-black aspect-square');
-  camera.href = LIVE; camera.target = '_blank'; camera.rel = 'noopener noreferrer';
+  camera.href = `${ALLSKY}?t=${Math.floor(Date.now() / 60000)}`; camera.target = '_blank'; camera.rel = 'noopener noreferrer';
   const image = el('img', 'h-full w-full object-cover');
   image.src = `${ALLSKY}?t=${Math.floor(Date.now() / 60000)}`;
   image.alt = text.camera;
@@ -75,8 +76,11 @@ function render() {
   const label = el('span', 'absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 to-transparent px-3 pb-2 pt-8 text-xs text-white');
   label.append(el('span', 'block font-bold', `● ${text.camera}`), el('span', 'block text-gray-300 group-hover:text-white underline', text.watch));
   camera.append(image, label);
+  const youtube = el('a', 'flex items-center justify-center gap-2 rounded-xl border border-red-500/40 bg-red-500/10 hover:bg-red-500/20 px-3 py-2.5 text-xs font-bold text-white transition', `▶ ${text.youtube}`);
+  youtube.href = LIVE; youtube.target = '_blank'; youtube.rel = 'noopener noreferrer';
+  side.append(camera, youtube);
 
-  card.append(left, camera);
+  card.append(left, side);
   box.replaceChildren(card);
   box.classList.remove('hidden');
 }
