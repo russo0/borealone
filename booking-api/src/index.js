@@ -1,3 +1,4 @@
+import { auroraForecast } from './aurora-forecast.js';
 import { blockedHouseNights, houseCalendarIcs, houseStayBlocked, syncBookingCalendar } from './house-calendar.js';
 import { validateStayRequest, stayOwnerEmail, stayGuestEmail, stayGuestSubject } from './stay-request.js';
 import { blockedTourDates, tourDateBlocked } from './tour-availability.js';
@@ -212,6 +213,23 @@ export default {
       } catch {
         console.error('Unable to build the house calendar');
         return new Response('Calendar unavailable', { status: 503 });
+      }
+    }
+    if (pathname === '/api/aurora-forecast') {
+      if (request.method !== 'GET') return new Response('Method not allowed', { status: 405 });
+      const cache = globalThis.caches?.default;
+      const key = new Request('https://borealone.com/api/aurora-forecast');
+      const cached = cache && await cache.match(key);
+      if (cached) return cached;
+      try {
+        const response = new Response(JSON.stringify(await auroraForecast()), {
+          headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=900', 'Access-Control-Allow-Origin': '*' }
+        });
+        if (cache) await cache.put(key, response.clone());
+        return response;
+      } catch {
+        console.error('Unable to build the aurora forecast');
+        return new Response(JSON.stringify({ ok: false }), { status: 503, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
       }
     }
     if (pathname === '/api/house-availability') {

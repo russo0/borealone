@@ -11,7 +11,9 @@ routes = [
   { pattern = "borealone.com/api/house-availability", zone_name = "borealone.com" },
   { pattern = "www.borealone.com/api/house-availability", zone_name = "borealone.com" },
   { pattern = "borealone.com/api/house-calendar.ics", zone_name = "borealone.com" },
-  { pattern = "www.borealone.com/api/house-calendar.ics", zone_name = "borealone.com" }
+  { pattern = "www.borealone.com/api/house-calendar.ics", zone_name = "borealone.com" },
+  { pattern = "borealone.com/api/aurora-forecast", zone_name = "borealone.com" },
+  { pattern = "www.borealone.com/api/aurora-forecast", zone_name = "borealone.com" }
 ]
 
 # Copies the Booking.com calendar into the house calendar every hour (secret BOOKING_ICAL_URL).
