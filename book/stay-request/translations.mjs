@@ -2,6 +2,7 @@ export const locales = { en: 'en-GB', sv: 'sv-SE', pt: 'pt-BR', de: 'de-DE' };
 
 export const translations = {
   en: {
+    booked: 'Crossed-out nights are already booked.', availabilityError: 'Live availability could not be loaded. I will check your dates personally.', fiveNights: 'Tip: 5 nights or more give you the best chance to see the Aurora.', dateUnavailable: 'Some of these nights were just booked. Please choose other dates.',
     requestStay: 'Request a stay', intro: 'Choose your arrival and departure dates. I will check availability and send you a quote before confirming your stay.',
     arrival: 'Arrival', departure: 'Departure', pickDate: 'Choose a date', guests: 'Guests, including children', pets: 'Number of pets',
     previous: 'Previous month', next: 'Next month', chooseArrival: 'Choose your arrival date.', chooseDeparture: 'Now choose your departure date.',
@@ -13,7 +14,7 @@ export const translations = {
     back: '← The Yellow Aurora House', formTitle: 'Request your stay.',
     howTitle: 'Your dates are sent for confirmation.', howText: 'I will check the house calendar and contact you with availability, the price and a secure payment link. Sending this form does not reserve the house.',
     name: 'Your name', email: 'Email', phone: 'Phone or WhatsApp', contactLanguage: 'Language for personal contact',
-    contactNote: 'Alex speaks English and Portuguese. This receipt follows the language selected at the top.',
+    contactNote: 'Alex speaks English, Portuguese and basic Spanish. This receipt follows the language selected at the top.',
     notes: 'Anything else I should know?', notesPlaceholder: 'Your arrival plans, any flexibility, or questions about the house...',
     terms: 'I understand that this is a stay request. The house, price and payment details must be confirmed before the booking is complete.',
     submit: 'Send stay request', sending: 'Sending...', sentNote: 'Your request is sent directly to Boreal One. No payment is taken at this stage.',
@@ -25,6 +26,7 @@ export const translations = {
     footer: 'The Yellow Aurora House · Operated by Boreal One AB',
   },
   pt: {
+    booked: 'As noites riscadas já estão reservadas.', availabilityError: 'Não foi possível carregar a disponibilidade. Vou conferir suas datas pessoalmente.', fiveNights: 'Dica: 5 noites ou mais dão a melhor chance de ver a Aurora.', dateUnavailable: 'Algumas dessas noites acabaram de ser reservadas. Escolha outras datas.',
     requestStay: 'Solicitar uma estadia', intro: 'Escolha as datas de chegada e saída. Vou conferir a disponibilidade e enviar uma cotação antes de confirmar sua estadia.',
     arrival: 'Chegada', departure: 'Saída', pickDate: 'Escolha uma data', guests: 'Hóspedes, incluindo crianças', pets: 'Número de animais',
     previous: 'Mês anterior', next: 'Próximo mês', chooseArrival: 'Escolha sua data de chegada.', chooseDeparture: 'Agora escolha sua data de saída.',
@@ -36,7 +38,7 @@ export const translations = {
     back: '← The Yellow Aurora House', formTitle: 'Solicite sua estadia.',
     howTitle: 'Suas datas serão enviadas para confirmação.', howText: 'Vou conferir o calendário da casa e entrar em contato com a disponibilidade, o preço e um link seguro para pagamento. O envio deste formulário não reserva a casa.',
     name: 'Seu nome', email: 'E-mail', phone: 'Telefone ou WhatsApp', contactLanguage: 'Idioma para contato pessoal',
-    contactNote: 'Alex fala inglês e português. O comprovante desta solicitação segue o idioma escolhido no topo.',
+    contactNote: 'Alex fala inglês, português e espanhol básico. O comprovante desta solicitação segue o idioma escolhido no topo.',
     notes: 'Algo mais que eu deva saber?', notesPlaceholder: 'Planos para a chegada, flexibilidade nas datas ou dúvidas sobre a casa...',
     terms: 'Entendo que isto é um pedido de estadia. A casa, o preço e os detalhes do pagamento precisam ser confirmados antes de concluir a reserva.',
     submit: 'Enviar pedido de estadia', sending: 'Enviando...', sentNote: 'Sua solicitação é enviada diretamente à Boreal One. Nenhum pagamento é cobrado nesta etapa.',
@@ -48,6 +50,7 @@ export const translations = {
     footer: 'The Yellow Aurora House · Operada pela Boreal One AB',
   },
   sv: {
+    booked: 'Överstrukna nätter är redan bokade.', availabilityError: 'Tillgängligheten kunde inte laddas. Jag kontrollerar dina datum personligen.', fiveNights: 'Tips: 5 nätter eller fler ger bäst chans att se norrsken.', dateUnavailable: 'Några av nätterna har precis bokats. Välj andra datum.',
     requestStay: 'Skicka en bokningsförfrågan', intro: 'Välj ankomst- och avresedatum. Jag kontrollerar tillgängligheten och skickar ett prisförslag innan vistelsen bekräftas.',
     arrival: 'Ankomst', departure: 'Avresa', pickDate: 'Välj datum', guests: 'Gäster, inklusive barn', pets: 'Antal husdjur',
     previous: 'Föregående månad', next: 'Nästa månad', chooseArrival: 'Välj ditt ankomstdatum.', chooseDeparture: 'Välj nu ditt avresedatum.',
@@ -59,7 +62,7 @@ export const translations = {
     back: '← The Yellow Aurora House', formTitle: 'Skicka en förfrågan om din vistelse.',
     howTitle: 'Dina datum skickas för bekräftelse.', howText: 'Jag kontrollerar husets kalender och kontaktar dig med tillgänglighet, pris och en säker betalningslänk. Formuläret reserverar inte huset.',
     name: 'Ditt namn', email: 'E-post', phone: 'Telefon eller WhatsApp', contactLanguage: 'Språk för personlig kontakt',
-    contactNote: 'Alex talar engelska och portugisiska. Bekräftelsen på förfrågan följer språket du väljer högst upp.',
+    contactNote: 'Alex talar engelska, portugisiska och lite spanska. Bekräftelsen på förfrågan följer språket du väljer högst upp.',
     notes: 'Något annat jag bör veta?', notesPlaceholder: 'Planer för ankomsten, flexibla datum eller frågor om huset...',
     terms: 'Jag förstår att detta är en förfrågan. Boendet, priset och betalningsuppgifterna måste bekräftas innan bokningen är klar.',
     submit: 'Skicka förfrågan', sending: 'Skickar...', sentNote: 'Din förfrågan skickas direkt till Boreal One. Ingen betalning tas i detta steg.',
@@ -71,6 +74,7 @@ export const translations = {
     footer: 'The Yellow Aurora House · Drivs av Boreal One AB',
   },
   de: {
+    booked: 'Durchgestrichene Nächte sind bereits gebucht.', availabilityError: 'Die Verfügbarkeit konnte nicht geladen werden. Ich prüfe Ihre Daten persönlich.', fiveNights: 'Tipp: Ab 5 Nächten haben Sie die besten Chancen auf Polarlichter.', dateUnavailable: 'Einige dieser Nächte wurden gerade gebucht. Bitte wählen Sie andere Daten.',
     requestStay: 'Aufenthalt anfragen', intro: 'Wählen Sie Ihre Anreise und Abreise. Ich prüfe die Verfügbarkeit und sende Ihnen ein Preisangebot, bevor Ihr Aufenthalt bestätigt wird.',
     arrival: 'Anreise', departure: 'Abreise', pickDate: 'Datum wählen', guests: 'Gäste, einschließlich Kinder', pets: 'Anzahl der Haustiere',
     previous: 'Vorheriger Monat', next: 'Nächster Monat', chooseArrival: 'Wählen Sie Ihr Anreisedatum.', chooseDeparture: 'Wählen Sie nun Ihr Abreisedatum.',
@@ -82,7 +86,7 @@ export const translations = {
     back: '← The Yellow Aurora House', formTitle: 'Fragen Sie Ihren Aufenthalt an.',
     howTitle: 'Ihre Daten werden zur Bestätigung gesendet.', howText: 'Ich prüfe den Hauskalender und melde mich mit Verfügbarkeit, Preis und einem sicheren Zahlungslink. Dieses Formular reserviert das Haus noch nicht.',
     name: 'Ihr Name', email: 'E-Mail', phone: 'Telefon oder WhatsApp', contactLanguage: 'Sprache für den persönlichen Kontakt',
-    contactNote: 'Alex spricht Englisch und Portugiesisch. Die Eingangsbestätigung folgt der oben gewählten Sprache.',
+    contactNote: 'Alex spricht Englisch, Portugiesisch und etwas Spanisch. Die Eingangsbestätigung folgt der oben gewählten Sprache.',
     notes: 'Gibt es noch etwas zu beachten?', notesPlaceholder: 'Anreisepläne, flexible Reisedaten oder Fragen zum Haus...',
     terms: 'Ich verstehe, dass dies eine Anfrage ist. Unterkunft, Preis und Zahlungsdetails müssen bestätigt werden, bevor die Buchung abgeschlossen ist.',
     submit: 'Aufenthalt anfragen', sending: 'Wird gesendet...', sentNote: 'Ihre Anfrage wird direkt an Boreal One gesendet. In diesem Schritt ist keine Zahlung erforderlich.',

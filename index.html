@@ -13,25 +13,13 @@
     <meta property="og:title" content="Boreal One AB | The Yellow Aurora House &amp; Swedish Lapland">
     <meta property="og:description" content="The official home of The Yellow Aurora House, private Aurora experiences, and Boreal One Media in Swedish Lapland.">
     <meta property="og:url" content="https://borealone.com/">
-    <meta property="og:image" content="https://borealone.com/images/airbnb_cover.jpg">
+    <meta property="og:image" content="https://borealone.com/images/house/og-house.jpg">
     <meta property="og:image:alt" content="The Yellow Aurora House under the Northern Lights in winter">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Boreal One AB | The Yellow Aurora House &amp; Swedish Lapland">
     <meta name="twitter:description" content="The official home of The Yellow Aurora House, private Aurora experiences, and Boreal One Media in Swedish Lapland.">
-    <meta name="twitter:image" content="https://borealone.com/images/airbnb_cover.jpg">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        arctic: '#0d1b2a',
-                        aurora: '#00f5d4',
-                    }
-                }
-            }
-        }
-    </script>
+    <meta name="twitter:image" content="https://borealone.com/images/house/og-house.jpg">
+    <link rel="stylesheet" href="/assets/site.css">
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -39,6 +27,7 @@
         "@id": "https://borealone.com/#organization",
         "name": "Boreal One AB",
         "legalName": "Boreal One AB",
+        "identifier": "559586-7903",
         "url": "https://borealone.com/",
         "logo": "https://borealone.com/logo-icon.png",
         "email": "info@borealone.com",
@@ -48,39 +37,39 @@
 </head>
 <body class="bg-[#0b0f19] text-gray-200 font-sans antialiased min-h-screen relative overflow-x-hidden">
 
-    <video autoplay loop muted playsinline class="fixed inset-0 w-full h-full object-cover z-[-2] pointer-events-none">
+    <video autoplay loop muted playsinline preload="metadata" poster="images/aurora-poster.webp" class="fixed inset-0 w-full h-full object-cover z-[-2] pointer-events-none">
         <source src="images/aurora.mp4" type="video/mp4">
     </video>
     <div class="fixed inset-0 bg-[#040812]/65 z-[-1] pointer-events-none"></div>
 
-    <nav class="border-b border-white/10 bg-[#070b14]/80 backdrop-blur sticky top-0 z-50">
-        <div class="max-w-6xl mx-auto px-4 min-h-16 py-3 sm:py-0 flex flex-wrap items-center justify-between gap-y-3">
-            <a href="https://borealone.com" class="flex items-center space-x-3 group order-1">
-                <img src="logo-icon.png" alt="Boreal One AB" class="w-8 h-8 rounded-full object-cover border border-white/10 shadow-sm">
-                <span class="font-bold text-xs sm:text-lg tracking-wider text-white group-hover:text-gray-300 transition">BOREAL ONE AB</span>
-            </a>
-
-            <div class="flex space-x-1 bg-black/30 p-1 rounded border border-white/10 order-2 sm:order-3" aria-label="Language selector">
+    <nav aria-label="Boreal One" class="sticky top-0 z-50 border-b border-white/10 bg-[#070b14]/90 backdrop-blur">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+      <a href="/" class="flex items-center gap-3 group order-1">
+        <img src="/logo-icon.png" alt="" width="32" height="32" class="w-8 h-8 rounded-full object-cover border border-white/10">
+        <span class="font-bold text-sm sm:text-lg tracking-wider text-white group-hover:text-gray-300 transition">BOREAL ONE</span>
+      </a>
+      <div class="flex space-x-1 bg-black/30 p-1 rounded border border-white/10 order-2 lg:order-3" aria-label="Language selector">
                 <button type="button" onclick="setLanguage('en')" id="btn-en" class="p-1 rounded transition flex items-center justify-center border border-white/30 bg-white/15" aria-label="English" aria-pressed="true"><img src="arrival/flags/uk.svg" alt="" class="w-6 h-6 rounded-full"></button>
                 <button type="button" onclick="setLanguage('sv')" id="btn-sv" class="p-1 rounded transition flex items-center justify-center border border-transparent hover:bg-white/10" aria-label="Svenska" aria-pressed="false"><img src="arrival/flags/sweden.svg" alt="" class="w-6 h-6 rounded-full"></button>
                 <button type="button" onclick="setLanguage('pt')" id="btn-pt" class="p-1 rounded transition flex items-center justify-center border border-transparent hover:bg-white/10" aria-label="Português do Brasil" aria-pressed="false"><img src="arrival/flags/brazil.svg" alt="" class="w-6 h-6 rounded-full"></button>
+                <button type="button" onclick="setLanguage('de')" id="btn-de" class="p-1 rounded transition flex items-center justify-center border border-transparent hover:bg-white/10" aria-label="Deutsch" aria-pressed="false"><img src="arrival/flags/germany.svg" alt="" class="w-6 h-6 rounded-full"></button>
             </div>
-
-            <div class="w-full sm:w-auto flex flex-wrap items-center justify-center sm:justify-start gap-x-4 gap-y-2 text-[10px] sm:text-xs font-semibold order-3 sm:order-2 border-t border-white/10 pt-2 sm:pt-0 sm:border-none">
-                <a href="/yellow-aurora-house/" id="nav-stay-link" class="text-gray-300 hover:text-white transition uppercase tracking-wider sm:normal-case">The Yellow Aurora House</a>
-                <a href="#explore" id="nav-explore-link" class="text-gray-300 hover:text-white transition uppercase tracking-wider sm:normal-case">Explore Boreal One</a>
-                <a href="https://borealone.com/aurora-experiences/" id="nav-aurora-link" class="text-aurora hover:text-white transition uppercase tracking-wider sm:normal-case">Private Aurora Experiences</a>
-                <a href="https://borealone.com/media/" id="nav-media-link" class="text-gray-300 hover:text-white transition uppercase tracking-wider sm:normal-case">Media & Photography</a>
-            </div>
-        </div>
-    </nav>
+      <div class="order-3 lg:order-2 w-full lg:w-auto flex flex-wrap items-center justify-center lg:justify-end gap-x-5 gap-y-2 text-xs sm:text-sm font-semibold border-t border-white/10 pt-3 lg:pt-0 lg:border-none">
+        <a href="/yellow-aurora-house/" data-nav-path="/yellow-aurora-house/" data-nav="house" class="text-gray-300 hover:text-white transition">The Yellow Aurora House</a>
+        <a href="/aurora-experiences/" data-nav-path="/aurora-experiences/" data-nav="chase" class="text-gray-300 hover:text-white transition">Aurora Chasing</a>
+        <a href="/aurora-photography/" data-nav-path="/aurora-photography/" data-nav="photo" class="text-gray-300 hover:text-white transition">Aurora Photography</a>
+        <a href="/things-to-do-in-overkalix/" data-nav-path="/things-to-do-in-overkalix/" data-nav="local" class="text-gray-300 hover:text-white transition">Things to do</a>
+        <a href="/media/" data-nav-path="/media/" data-nav="media" class="text-gray-300 hover:text-white transition">Media</a>
+      </div>
+    </div>
+  </nav>
 
     <header class="relative max-w-5xl mx-auto px-4 pt-16 md:pt-24 pb-12 md:pb-16 text-center z-10">
         <p id="hero-eyebrow" class="text-aurora text-xs font-bold tracking-[0.2em] uppercase mb-5">Boreal One · Swedish Lapland</p>
         <h1 id="hero-title" class="text-4xl md:text-6xl font-extrabold text-white tracking-tight leading-[1.05] mb-6 drop-shadow-[0_4px_12px_rgba(0,0,0,0.7)]">A more personal way to experience <span class="text-transparent bg-clip-text bg-gradient-to-r from-aurora to-blue-400">Swedish Lapland.</span></h1>
         <p id="hero-desc" class="text-base md:text-xl text-gray-200 max-w-2xl mx-auto leading-relaxed drop-shadow-[0_2px_8px_rgba(0,0,0,0.6)]">Stay under the Arctic sky, plan private Aurora photography or an Aurora chase, or explore photography and visual stories from the North.</p>
         <div class="mt-9 flex flex-col sm:flex-row justify-center gap-3">
-            <a href="#explore" id="hero-explore-btn" class="inline-flex items-center justify-center bg-white hover:bg-gray-200 text-gray-950 font-bold text-sm px-7 py-3.5 rounded-xl transition shadow-lg">Explore Boreal One</a>
+            <a href="/yellow-aurora-house/" id="hero-explore-btn" class="inline-flex items-center justify-center bg-white hover:bg-gray-200 text-gray-950 font-bold text-sm px-7 py-3.5 rounded-xl transition shadow-lg">Explore Boreal One</a>
             <a href="https://borealone.com/aurora-experiences/" id="hero-aurora-btn" class="inline-flex items-center justify-center border border-aurora/50 bg-aurora/10 hover:bg-aurora/20 text-aurora hover:text-white font-bold text-sm px-7 py-3.5 rounded-xl transition">Private Aurora Experiences</a>
         </div>
         <p id="hero-note" class="mt-5 text-xs text-gray-300/80">Stay, Aurora and photography, thoughtfully connected.</p>
@@ -95,15 +84,16 @@
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6">
             <article class="relative min-h-80 overflow-hidden rounded-2xl border border-white/10 bg-slate-950/60 shadow-2xl group">
-                <img src="images/airbnb_cover.jpg" alt="Boreal One accommodation in Swedish Lapland" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-700">
+                <img src="images/house/house-aurora-800.webp" alt="The Yellow Aurora House under the Northern Lights" loading="lazy" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-700">
                 <div class="absolute inset-0 bg-gradient-to-t from-[#060a13] via-[#060a13]/75 to-[#060a13]/20"></div>
                 <div class="relative h-full min-h-80 p-7 md:p-8 flex flex-col items-start">
                     <p id="stay-kicker" class="text-aurora text-xs font-bold tracking-[0.18em] uppercase">01 · Stay</p>
                     <h3 id="stay-title" class="mt-4 text-2xl md:text-3xl font-semibold text-white">Stay in Swedish Lapland</h3>
                     <p id="stay-desc" class="mt-3 max-w-md text-sm md:text-base text-gray-200 leading-relaxed">A warm, independent base for slow mornings, dark skies, and time close to the Arctic landscape.</p>
+                    <p id="stay-price" class="mt-4 mb-6 text-lg font-bold text-white">15% below Booking.com when you book direct</p>
                     <div class="mt-auto flex flex-wrap gap-3">
                         <a href="/yellow-aurora-house/" id="stay-details-btn" class="inline-flex items-center justify-center bg-white hover:bg-gray-200 text-gray-950 font-bold text-sm px-5 py-3 rounded-xl transition shadow-md">Explore The Yellow Aurora House</a>
-                        <a href="https://www.booking.com/hotel/se/yellow-aurora-dream.html" id="stay-btn" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center border border-white/25 bg-black/20 hover:bg-white hover:text-gray-950 text-white font-bold text-sm px-5 py-3 rounded-xl transition">Check availability</a>
+                        <a href="/yellow-aurora-house/#stay-request" id="stay-btn" class="inline-flex items-center justify-center border border-white/25 bg-black/20 hover:bg-white hover:text-gray-950 text-white font-bold text-sm px-5 py-3 rounded-xl transition">Check availability</a>
                     </div>
                 </div>
             </article>
@@ -117,6 +107,7 @@
                     <span id="aurora-tag-photo" class="bg-black/20 border border-white/10 px-3 py-1.5 rounded-full">Photography & chases</span>
                     <span id="aurora-tag-lapland" class="bg-black/20 border border-white/10 px-3 py-1.5 rounded-full">Swedish Lapland</span>
                 </div>
+                <p id="aurora-price" class="mt-5 mb-6 text-lg font-bold text-white">2,000 SEK per person · up to 6 hours</p>
                 <a href="https://borealone.com/aurora-experiences/" id="aurora-btn" class="mt-auto inline-flex items-center justify-center bg-white hover:bg-gray-200 text-gray-950 font-bold text-sm px-5 py-3 rounded-xl transition shadow-md">Explore private sessions</a>
             </article>
 
@@ -127,6 +118,22 @@
                 <a href="https://borealone.com/media/" id="media-btn" class="mt-auto inline-flex items-center justify-center text-aurora hover:text-white font-bold text-sm transition">Visit Boreal One Media →</a>
             </article>
         </div>
+
+        <section aria-labelledby="press-title" class="mt-10 md:mt-14 rounded-2xl border border-white/10 bg-slate-950/60 backdrop-blur-md p-7 md:p-8 grid md:grid-cols-[auto_1fr] gap-6 items-center">
+            <a href="https://apod.nasa.gov/apod/ap220208.html" target="_blank" rel="noopener noreferrer" class="block w-full md:w-56 overflow-hidden rounded-xl border border-white/10">
+                <img src="images/aurora/kautokeino-800.webp" alt="Alex Correia beneath the Aurora and light pillars near Kautokeino, Norway" loading="lazy" class="w-full aspect-[4/3] object-cover">
+            </a>
+            <div>
+                <p id="press-kicker" class="text-aurora text-xs font-bold tracking-[0.18em] uppercase">Featured by NASA</p>
+                <h2 id="press-title" class="mt-3 text-2xl md:text-3xl font-semibold text-white">Photographed by an Aurora chaser NASA has featured.</h2>
+                <p id="press-desc" class="mt-3 text-sm md:text-base text-gray-300 leading-relaxed">Alex Correia's self-portrait under the Aurora near Kautokeino was NASA's Astronomy Picture of the Day on 8 February 2022. The same eye plans your night out and your photos.</p>
+                <p class="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold">
+                    <a href="https://apod.nasa.gov/apod/ap220208.html" target="_blank" rel="noopener noreferrer" class="text-aurora hover:text-white underline underline-offset-4">NASA APOD</a>
+                    <a href="https://petapixel.com/2022/03/16/photographer-captures-aurora-and-light-pillars-in-epic-self-portrait" target="_blank" rel="noopener noreferrer" class="text-gray-300 hover:text-white underline underline-offset-4">PetaPixel</a>
+                    <a href="https://olhardigital.com.br/2022/02/09/ciencia-e-espaco/brasileiro-fascinado-por-auroras-boreais-tem-foto-publicada-pela-nasa/" target="_blank" rel="noopener noreferrer" class="text-gray-300 hover:text-white underline underline-offset-4">Olhar Digital</a>
+                </p>
+            </div>
+        </section>
     </main>
 
     <footer class="w-full py-14 text-center px-4 z-10 border-t border-white/10 bg-[#050811]/65 backdrop-blur-sm">
@@ -134,38 +141,55 @@
             <h2 id="footer-title" class="text-xl font-bold text-white mb-2">Not sure where to begin?</h2>
             <p id="footer-desc" class="text-gray-300 text-sm mb-6 max-w-md mx-auto leading-relaxed">Tell us what brings you to Swedish Lapland, or what your project needs. We will point you in the right direction.</p>
             <a href="mailto:info@borealone.com?subject=Boreal%20One%20Inquiry" id="footer-btn" class="inline-flex items-center justify-center bg-white text-gray-950 font-bold text-sm px-6 py-3 rounded-xl hover:bg-gray-200 transition shadow-lg">Contact Boreal One</a>
+            <div class="mt-4 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm">
+                <a href="https://wa.me/46760076973" target="_blank" rel="noopener noreferrer" class="text-gray-300 hover:text-white">WhatsApp</a>
+                <a href="https://www.instagram.com/ivebeentolapland/" target="_blank" rel="noopener noreferrer" class="text-gray-300 hover:text-white">Instagram</a>
+                <a href="mailto:info@borealone.com" class="text-gray-300 hover:text-white">info@borealone.com</a>
+                <a href="/privacy/" id="footer-privacy" class="text-gray-300 hover:text-white">Privacy</a>
+            </div>
             <p id="footer-rights" class="text-xs text-gray-500 mt-10">© 2026 Boreal One AB. Registered in Sweden. All rights reserved.</p>
         </div>
-    </footer>
+      <p class="mt-3 text-xs text-gray-500">Boreal One AB · Org.nr 559586-7903 · Överkalix, Sweden</p>
+  </footer>
 
     <script>
         const translations = {
             en: {
                 navStay: "The Yellow Aurora House", navExplore: "Explore Boreal One", navAurora: "Private Aurora Experiences", navMedia: "Media & Photography",
-                heroEyebrow: "Boreal One · Swedish Lapland", heroTitle: 'A more personal way to experience <span class="text-transparent bg-clip-text bg-gradient-to-r from-aurora to-blue-400">Swedish Lapland.</span>', heroDesc: "Stay under the Arctic sky, plan private Aurora photography or an Aurora chase, or explore photography and visual stories from the North.", heroExploreBtn: "Explore Boreal One", heroAuroraBtn: "Private Aurora Experiences", heroNote: "Stay, Aurora and photography, thoughtfully connected.",
+                heroEyebrow: "Boreal One · Swedish Lapland", heroTitle: 'A more personal way to experience <span class="text-transparent bg-clip-text bg-gradient-to-r from-aurora to-blue-400">Swedish Lapland.</span>', heroDesc: "Stay under the Arctic sky, plan private Aurora photography or an Aurora chase, or explore photography and visual stories from the North.", heroExploreBtn: "The Yellow Aurora House", heroAuroraBtn: "Private Aurora Experiences", heroNote: "Stay, Aurora and photography, thoughtfully connected.",
                 exploreEyebrow: "Choose your way in", exploreTitle: "Everything Boreal One, clearly connected.", exploreDesc: "Start with the experience or service that brings you here. We will take it from there.",
-                stayKicker: "01 · Stay", stayTitle: "Stay in Swedish Lapland", stayDesc: "A warm, independent base for slow mornings, dark skies, and time close to the Arctic landscape.", stayDetailsBtn: "Explore The Yellow Aurora House", stayBtn: "Check availability",
+                stayKicker: "01 · Stay", stayTitle: "Stay in Swedish Lapland", stayDesc: "A warm, independent base for slow mornings, dark skies, and time close to the Arctic landscape.", stayDetailsBtn: "Explore The Yellow Aurora House", stayBtn: "Check dates & book direct",
                 auroraKicker: "02 · Private experience", auroraTitle: "Private Aurora Experiences", auroraDesc: "Private Aurora photography sessions and chases, planned around the conditions and your time in the North.", auroraTagPrivate: "Private", auroraTagPhoto: "Photography & chases", auroraTagLapland: "Swedish Lapland", auroraBtn: "Explore Aurora experiences",
                 mediaKicker: "03 · Visual work", mediaTitle: "Media & Photography", mediaDesc: "Fine Art landscapes, property imagery, and visual storytelling from the North.", mediaBtn: "Visit Boreal One Media →",
-                footerTitle: "Not sure where to begin?", footerDesc: "Tell us what brings you to Swedish Lapland, or what your project needs. We will point you in the right direction.", footerBtn: "Contact Boreal One", footerRights: "© 2026 Boreal One AB. Registered in Sweden. All rights reserved."
+                footerTitle: "Not sure where to begin?", footerDesc: "Tell us what brings you to Swedish Lapland, or what your project needs. We will point you in the right direction.", footerBtn: "Contact Boreal One", footerRights: "© 2026 Boreal One AB. Registered in Sweden. All rights reserved.", stayPrice: "15% below Booking.com when you book direct", auroraPrice: "2,000 SEK per person · up to 6 hours", footerPrivacy: "Privacy", pressKicker: "Featured by NASA", pressTitle: "Photographed by an Aurora chaser NASA has featured.", pressDesc: "Alex Correia's self-portrait under the Aurora near Kautokeino was NASA's Astronomy Picture of the Day on 8 February 2022. The same eye plans your night out and your photos."
             },
             sv: {
                 navStay: "The Yellow Aurora House", navExplore: "Utforska Boreal One", navAurora: "Privata norrskensupplevelser", navMedia: "Media & Fotografering",
-                heroEyebrow: "Boreal One · Svenska Lappland", heroTitle: 'Ett mer personligt sätt att uppleva <span class="text-transparent bg-clip-text bg-gradient-to-r from-aurora to-blue-400">Svenska Lappland.</span>', heroDesc: "Bo under den arktiska himlen, planera en privat norrskensfotografering eller en norrskenstur, eller upptäck fotografi och visuellt berättande från norr.", heroExploreBtn: "Utforska Boreal One", heroAuroraBtn: "Privata norrskensupplevelser", heroNote: "Boende, norrsken och fotografi, omsorgsfullt sammanlänkade.",
+                heroEyebrow: "Boreal One · Svenska Lappland", heroTitle: 'Ett mer personligt sätt att uppleva <span class="text-transparent bg-clip-text bg-gradient-to-r from-aurora to-blue-400">Svenska Lappland.</span>', heroDesc: "Bo under den arktiska himlen, planera en privat norrskensfotografering eller en norrskenstur, eller upptäck fotografi och visuellt berättande från norr.", heroExploreBtn: "The Yellow Aurora House", heroAuroraBtn: "Privata norrskensupplevelser", heroNote: "Boende, norrsken och fotografi, omsorgsfullt sammanlänkade.",
                 exploreEyebrow: "Välj din ingång", exploreTitle: "Allt från Boreal One, tydligt sammanlänkat.", exploreDesc: "Börja med upplevelsen eller tjänsten som tar dig hit. Vi hjälper dig vidare därifrån.",
-                stayKicker: "01 · Boende", stayTitle: "Bo i Svenska Lappland", stayDesc: "En varm, självständig bas för långsamma morgnar, mörka himlar och tid nära det arktiska landskapet.", stayDetailsBtn: "Utforska Yellow Aurora House", stayBtn: "Kontrollera tillgänglighet",
+                stayKicker: "01 · Boende", stayTitle: "Bo i Svenska Lappland", stayDesc: "En varm, självständig bas för långsamma morgnar, mörka himlar och tid nära det arktiska landskapet.", stayDetailsBtn: "Utforska Yellow Aurora House", stayBtn: "Välj datum och boka direkt",
                 auroraKicker: "02 · Privat upplevelse", auroraTitle: "Privata norrskensupplevelser", auroraDesc: "Privata norrskensfotograferingar och norrskensturer, planerade efter förhållandena och din tid i norr.", auroraTagPrivate: "Privat", auroraTagPhoto: "Fotografering & norrskensturer", auroraTagLapland: "Svenska Lappland", auroraBtn: "Utforska norrskensupplevelser",
                 mediaKicker: "03 · Visuellt arbete", mediaTitle: "Media & Fotografering", mediaDesc: "Fine Art-landskap, fastighetsbilder och visuellt berättande från norr.", mediaBtn: "Besök Boreal One Media →",
-                footerTitle: "Osäker på var du ska börja?", footerDesc: "Berätta vad som tar dig till Svenska Lappland eller vad ditt projekt behöver. Vi visar dig rätt väg.", footerBtn: "Kontakta Boreal One", footerRights: "© 2026 Boreal One AB. Registrerat i Sverige. Med ensamrätt."
+                footerTitle: "Osäker på var du ska börja?", footerDesc: "Berätta vad som tar dig till Svenska Lappland eller vad ditt projekt behöver. Vi visar dig rätt väg.", footerBtn: "Kontakta Boreal One", footerRights: "© 2026 Boreal One AB. Registrerat i Sverige. Med ensamrätt.", stayPrice: "15 % lägre än Booking.com när du bokar direkt", auroraPrice: "2 000 SEK per person · upp till 6 timmar", footerPrivacy: "Integritet", pressKicker: "Uppmärksammad av NASA", pressTitle: "Fotograferad av en norrskensjägare som NASA har lyft fram.", pressDesc: "Alex Correias självporträtt under norrskenet nära Kautokeino var NASA:s Astronomy Picture of the Day den 8 februari 2022. Samma blick planerar din kväll och dina bilder."
             },
             pt: {
                 navStay: "The Yellow Aurora House", navExplore: "Explorar Boreal One", navAurora: "Experiências Privadas de Aurora", navMedia: "Mídia & Fotografia",
-                heroEyebrow: "Boreal One · Lapônia Sueca", heroTitle: 'Uma forma mais pessoal de viver a <span class="text-transparent bg-clip-text bg-gradient-to-r from-aurora to-blue-400">Lapônia Sueca.</span>', heroDesc: "Hospede-se sob o céu ártico, planeje uma sessão privada de fotografia da Aurora ou uma caçada à Aurora, ou descubra fotografia e narrativas visuais do Norte.", heroExploreBtn: "Explorar Boreal One", heroAuroraBtn: "Experiências Privadas de Aurora", heroNote: "Hospedagem, Aurora e fotografia, conectadas com cuidado.",
+                heroEyebrow: "Boreal One · Lapônia Sueca", heroTitle: 'Uma forma mais pessoal de viver a <span class="text-transparent bg-clip-text bg-gradient-to-r from-aurora to-blue-400">Lapônia Sueca.</span>', heroDesc: "Hospede-se sob o céu ártico, planeje uma sessão privada de fotografia da Aurora ou uma caçada à Aurora, ou descubra fotografia e narrativas visuais do Norte.", heroExploreBtn: "The Yellow Aurora House", heroAuroraBtn: "Experiências Privadas de Aurora", heroNote: "Hospedagem, Aurora e fotografia, conectadas com cuidado.",
                 exploreEyebrow: "Escolha por onde começar", exploreTitle: "Tudo da Boreal One, claramente conectado.", exploreDesc: "Comece pela experiência ou serviço que trouxe você até aqui. Nós cuidamos do próximo passo.",
-                stayKicker: "01 · Hospedagem", stayTitle: "Hospede-se na Lapônia Sueca", stayDesc: "Uma base acolhedora e independente para manhãs lentas, céus escuros e tempo perto da paisagem ártica.", stayDetailsBtn: "Conhecer a Yellow Aurora House", stayBtn: "Consultar disponibilidade",
+                stayKicker: "01 · Hospedagem", stayTitle: "Hospede-se na Lapônia Sueca", stayDesc: "Uma base acolhedora e independente para manhãs lentas, céus escuros e tempo perto da paisagem ártica.", stayDetailsBtn: "Conhecer a Yellow Aurora House", stayBtn: "Ver datas e reservar direto",
                 auroraKicker: "02 · Experiência privada", auroraTitle: "Experiências Privadas de Aurora", auroraDesc: "Sessões privadas de fotografia e caçadas à Aurora, planejadas conforme as condições e seu tempo no Norte.", auroraTagPrivate: "Privada", auroraTagPhoto: "Fotografia & caçadas", auroraTagLapland: "Lapônia Sueca", auroraBtn: "Explorar experiências de Aurora",
                 mediaKicker: "03 · Trabalho visual", mediaTitle: "Mídia & Fotografia", mediaDesc: "Paisagens Fine Art, imagens imobiliárias e narrativas visuais do Norte.", mediaBtn: "Visitar Boreal One Media →",
-                footerTitle: "Não sabe por onde começar?", footerDesc: "Conte-nos o que traz você à Lapônia Sueca ou do que seu projeto precisa. Indicaremos o melhor caminho.", footerBtn: "Falar com a Boreal One", footerRights: "© 2026 Boreal One AB. Registrada na Suécia. Todos os direitos reservados."
+                footerTitle: "Não sabe por onde começar?", footerDesc: "Conte-nos o que traz você à Lapônia Sueca ou do que seu projeto precisa. Indicaremos o melhor caminho.", footerBtn: "Falar com a Boreal One", footerRights: "© 2026 Boreal One AB. Registrada na Suécia. Todos os direitos reservados.", stayPrice: "15% abaixo do Booking.com reservando direto", auroraPrice: "2.000 SEK por pessoa · até 6 horas", footerPrivacy: "Privacidade", pressKicker: "Destaque da NASA", pressTitle: "Fotos de um caçador de auroras destacado pela NASA.", pressDesc: "O autorretrato de Alex Correia sob a Aurora perto de Kautokeino foi a Foto Astronômica do Dia da NASA em 8 de fevereiro de 2022. O mesmo olhar planeja a sua noite e as suas fotos."
+            },
+            de: {
+                navStay: "The Yellow Aurora House", navExplore: "Boreal One entdecken", navAurora: "Private Polarlicht-Erlebnisse", navMedia: "Medien & Fotografie",
+                heroEyebrow: "Boreal One · Schwedisch-Lappland", heroTitle: 'Eine persönlichere Art, <span class="text-transparent bg-clip-text bg-gradient-to-r from-aurora to-blue-400">Schwedisch-Lappland zu erleben.</span>', heroDesc: "Wohnen unter dem arktischen Himmel, eine private Polarlichttour oder Polarlichtfotografie planen, oder Fotografie und Bildgeschichten aus dem Norden entdecken.", heroExploreBtn: "The Yellow Aurora House", heroAuroraBtn: "Private Polarlicht-Erlebnisse", heroNote: "Wohnen, Polarlichter und Fotografie, sorgfältig verbunden.",
+                exploreEyebrow: "Wählen Sie Ihren Einstieg", exploreTitle: "Alles von Boreal One, klar verbunden.", exploreDesc: "Beginnen Sie mit dem Erlebnis oder der Leistung, die Sie hierher führt. Um den Rest kümmern wir uns.",
+                stayKicker: "01 · Wohnen", stayTitle: "Wohnen in Schwedisch-Lappland", stayDesc: "Ein warmer, unabhängiger Ort für ruhige Morgen, dunkle Himmel und Zeit nah an der arktischen Landschaft.", stayDetailsBtn: "Yellow Aurora House entdecken", stayBtn: "Daten wählen und direkt buchen",
+                auroraKicker: "02 · Privates Erlebnis", auroraTitle: "Private Polarlicht-Erlebnisse", auroraDesc: "Private Polarlichtfotografie und Polarlichttouren, geplant nach den Bedingungen und Ihrer Zeit im Norden.", auroraTagPrivate: "Privat", auroraTagPhoto: "Fotografie & Touren", auroraTagLapland: "Schwedisch-Lappland", auroraBtn: "Polarlicht-Erlebnisse entdecken",
+                mediaKicker: "03 · Visuelle Arbeit", mediaTitle: "Medien & Fotografie", mediaDesc: "Fine-Art-Landschaften, Immobilienfotos und visuelles Erzählen aus dem Norden.", mediaBtn: "Boreal One Media besuchen →",
+                footerTitle: "Nicht sicher, wo Sie anfangen sollen?", footerDesc: "Erzählen Sie uns, was Sie nach Schwedisch-Lappland führt oder was Ihr Projekt braucht. Wir zeigen Ihnen den richtigen Weg.", footerBtn: "Boreal One kontaktieren", footerRights: "© 2026 Boreal One AB. Registriert in Schweden. Alle Rechte vorbehalten.",
+                stayPrice: "15 % günstiger als Booking.com bei Direktbuchung", auroraPrice: "2.000 SEK pro Person · bis zu 6 Stunden", footerPrivacy: "Datenschutz", pressKicker: "Von der NASA ausgewählt", pressTitle: "Fotografiert von einem Polarlichtjäger, den die NASA gezeigt hat.", pressDesc: "Alex Correias Selbstporträt unter dem Polarlicht bei Kautokeino war am 8. Februar 2022 das Astronomy Picture of the Day der NASA. Derselbe Blick plant Ihre Nacht und Ihre Fotos."
             }
         };
 
@@ -178,7 +202,7 @@
                 'stay-kicker': content.stayKicker, 'stay-title': content.stayTitle, 'stay-desc': content.stayDesc, 'stay-details-btn': content.stayDetailsBtn, 'stay-btn': content.stayBtn,
                 'aurora-kicker': content.auroraKicker, 'aurora-title': content.auroraTitle, 'aurora-desc': content.auroraDesc, 'aurora-tag-private': content.auroraTagPrivate, 'aurora-tag-photo': content.auroraTagPhoto, 'aurora-tag-lapland': content.auroraTagLapland, 'aurora-btn': content.auroraBtn,
                 'media-kicker': content.mediaKicker, 'media-title': content.mediaTitle, 'media-desc': content.mediaDesc, 'media-btn': content.mediaBtn,
-                'footer-title': content.footerTitle, 'footer-desc': content.footerDesc, 'footer-btn': content.footerBtn, 'footer-rights': content.footerRights
+                'footer-title': content.footerTitle, 'press-kicker': content.pressKicker, 'press-title': content.pressTitle, 'press-desc': content.pressDesc, 'stay-price': content.stayPrice, 'aurora-price': content.auroraPrice, 'footer-privacy': content.footerPrivacy, 'footer-desc': content.footerDesc, 'footer-btn': content.footerBtn, 'footer-rights': content.footerRights
             };
 
             Object.entries(textMap).forEach(([id, value]) => {
@@ -188,7 +212,7 @@
             document.getElementById('hero-title').innerHTML = content.heroTitle;
             document.documentElement.lang = lang === 'pt' ? 'pt-BR' : lang;
 
-            ['en', 'sv', 'pt'].forEach(l => {
+            ['en', 'sv', 'pt', 'de'].forEach(l => {
                 const button = document.getElementById(`btn-${l}`);
                 if (button) {
                     button.className = l === lang
@@ -206,5 +230,6 @@
             setLanguage(savedLang && translations[savedLang] ? savedLang : (translations[browserLang] ? browserLang : 'en'));
         });
     </script>
+  <script type="module" src="/assets/nav.mjs"></script>
 </body>
 </html>

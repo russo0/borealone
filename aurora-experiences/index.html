@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Private Aurora Chasing from Överkalix, with selected partner departures in Kiruna, Swedish Lapland.">
+    <meta name="description" content="Private Aurora Chasing from Överkalix for up to four guests, with Kiruna and other areas of Swedish Lapland on request.">
     <title>Private Aurora Chasing in Överkalix & Kiruna | Boreal One AB</title>
     <link rel="canonical" href="https://borealone.com/aurora-experiences/">
     <link rel="icon" type="image/png" href="../media/favicon.png">
@@ -11,22 +11,10 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Boreal One AB">
     <meta property="og:title" content="Private Aurora Chasing in Överkalix & Kiruna">
-    <meta property="og:description" content="Private Aurora Chasing from Överkalix, with selected partner departures in Kiruna.">
+    <meta property="og:description" content="Private Aurora Chasing from Överkalix for up to four guests. Kiruna and other areas on request.">
     <meta property="og:url" content="https://borealone.com/aurora-experiences/">
     <meta property="og:image" content="https://borealone.com/media/images/hero_aurora.jpg">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        arcticDark: '#060a13',
-                        aurora: '#00f5d4',
-                    }
-                }
-            }
-        }
-    </script>
+    <link rel="stylesheet" href="/assets/site.css">
     <style>
         @media (prefers-reduced-motion: reduce) {
             .aurora-background-video {
@@ -51,29 +39,30 @@
 
     <div aria-hidden="true" class="fixed inset-0 z-[-3] bg-cover bg-center" style="background-image: url('../media/images/hero_aurora.jpg');"></div>
     <video autoplay loop muted playsinline poster="../media/images/hero_aurora.jpg" aria-hidden="true" class="aurora-background-video fixed inset-0 w-full h-full object-cover z-[-2] pointer-events-none">
-        <source src="https://borealone.com/images/aurora.mp4" type="video/mp4">
+        <source src="/images/aurora.mp4" type="video/mp4">
     </video>
     <div aria-hidden="true" class="fixed inset-0 bg-[#040812]/70 z-[-1] pointer-events-none"></div>
 
-    <nav class="border-b border-gray-900 bg-[#070b14]/80 backdrop-blur sticky top-0 z-50">
-        <div class="max-w-6xl mx-auto px-4 min-h-16 py-3 sm:py-0 flex flex-wrap items-center justify-between gap-y-3">
-            <a href="https://borealone.com/" class="flex items-center space-x-3 group order-1">
-                <img src="../media/logo-icon.png" alt="Boreal One AB" class="w-8 h-8 rounded-full object-cover border border-white/10 shadow-sm">
-                <span class="font-bold text-xs sm:text-lg tracking-wider text-white group-hover:text-gray-400 transition">BOREAL ONE AB</span>
-            </a>
-
-            <div class="flex space-x-1 bg-gray-950 p-1 rounded border border-gray-800 order-2 sm:order-3" aria-label="Language selector">
-                <button type="button" onclick="setLanguage('en')" id="btn-en" class="p-1 rounded transition flex items-center justify-center border border-gray-700 bg-gray-800" aria-label="English" aria-pressed="true"><img src="https://borealone.com/arrival/flags/uk.svg" alt="" class="w-6 h-6 rounded-full"></button>
-                <button type="button" onclick="setLanguage('sv')" id="btn-sv" class="p-1 rounded transition flex items-center justify-center border border-transparent hover:bg-gray-800/70" aria-label="Svenska" aria-pressed="false"><img src="https://borealone.com/arrival/flags/sweden.svg" alt="" class="w-6 h-6 rounded-full"></button>
-                <button type="button" onclick="setLanguage('pt')" id="btn-pt" class="p-1 rounded transition flex items-center justify-center border border-transparent hover:bg-gray-800/70" aria-label="Português do Brasil" aria-pressed="false"><img src="https://borealone.com/arrival/flags/brazil.svg" alt="" class="w-6 h-6 rounded-full"></button>
+    <nav aria-label="Boreal One" class="sticky top-0 z-50 border-b border-white/10 bg-[#070b14]/90 backdrop-blur">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+      <a href="/" class="flex items-center gap-3 group order-1">
+        <img src="/logo-icon.png" alt="" width="32" height="32" class="w-8 h-8 rounded-full object-cover border border-white/10">
+        <span class="font-bold text-sm sm:text-lg tracking-wider text-white group-hover:text-gray-300 transition">BOREAL ONE</span>
+      </a>
+      <div class="flex space-x-1 bg-gray-950 p-1 rounded border border-gray-800 order-2 lg:order-3" aria-label="Language selector">
+                <button type="button" onclick="setLanguage('en')" id="btn-en" class="p-1 rounded transition flex items-center justify-center border border-gray-700 bg-gray-800" aria-label="English" aria-pressed="true"><img src="/arrival/flags/uk.svg" alt="" class="w-6 h-6 rounded-full"></button>
+                <button type="button" onclick="setLanguage('sv')" id="btn-sv" class="p-1 rounded transition flex items-center justify-center border border-transparent hover:bg-gray-800/70" aria-label="Svenska" aria-pressed="false"><img src="/arrival/flags/sweden.svg" alt="" class="w-6 h-6 rounded-full"></button>
+                <button type="button" onclick="setLanguage('pt')" id="btn-pt" class="p-1 rounded transition flex items-center justify-center border border-transparent hover:bg-gray-800/70" aria-label="Português do Brasil" aria-pressed="false"><img src="/arrival/flags/brazil.svg" alt="" class="w-6 h-6 rounded-full"></button>
             </div>
-
-            <div class="w-full sm:w-auto flex items-center justify-between sm:justify-start space-x-4 text-[11px] sm:text-xs font-medium order-3 sm:order-2 border-t border-gray-900/60 pt-2 sm:pt-0 sm:border-none">
-                <a href="https://borealone.com/" id="nav-back-link" class="text-gray-400 hover:text-white py-1 transition uppercase tracking-wider sm:normal-case">← Boreal One</a>
-                <a href="https://borealone.com/media/lapland-gallery/" id="nav-gallery-link" class="text-aurora hover:text-white py-1 transition uppercase tracking-wider sm:normal-case">Lapland Gallery →</a>
-            </div>
-        </div>
-    </nav>
+      <div class="order-3 lg:order-2 w-full lg:w-auto flex flex-wrap items-center justify-center lg:justify-end gap-x-5 gap-y-2 text-xs sm:text-sm font-semibold border-t border-white/10 pt-3 lg:pt-0 lg:border-none">
+        <a href="/yellow-aurora-house/" data-nav-path="/yellow-aurora-house/" data-nav="house" class="text-gray-300 hover:text-white transition">The Yellow Aurora House</a>
+        <a href="/aurora-experiences/" data-nav-path="/aurora-experiences/" data-nav="chase" class="text-gray-300 hover:text-white transition">Aurora Chasing</a>
+        <a href="/aurora-photography/" data-nav-path="/aurora-photography/" data-nav="photo" class="text-gray-300 hover:text-white transition">Aurora Photography</a>
+        <a href="/things-to-do-in-overkalix/" data-nav-path="/things-to-do-in-overkalix/" data-nav="local" class="text-gray-300 hover:text-white transition">Things to do</a>
+        <a href="/media/" data-nav-path="/media/" data-nav="media" class="text-gray-300 hover:text-white transition">Media</a>
+      </div>
+    </div>
+  </nav>
 
     <header class="relative min-h-[560px] sm:min-h-[620px] flex items-center border-b border-gray-900 overflow-hidden">
         <div class="absolute inset-0 bg-gradient-to-b from-[#070b14]/50 via-[#070b14]/20 to-[#070b14]/80"></div>
@@ -81,7 +70,7 @@
             <span id="hero-eyebrow" class="inline-block text-aurora text-xs font-bold tracking-[0.18em] uppercase bg-aurora/10 px-3 py-1 rounded-full border border-aurora/20">Swedish Lapland</span>
             <h1 id="hero-title" class="whitespace-pre-line text-4xl sm:text-5xl md:text-6xl font-light text-white tracking-tight leading-tight mt-6 mb-5">Private Aurora
 Chasing</h1>
-            <p id="hero-desc" class="text-gray-200 text-base md:text-xl font-light leading-relaxed max-w-2xl mx-auto">Private Aurora Chasing from Överkalix, with selected partner departures in Kiruna.</p>
+            <p id="hero-desc" class="text-gray-200 text-base md:text-xl font-light leading-relaxed max-w-2xl mx-auto">Private Aurora Chasing from Överkalix for up to four guests. Kiruna and other areas on request.</p>
             <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3">
                 <a href="#tours" id="hero-cta" class="w-full sm:w-auto inline-flex items-center justify-center bg-white hover:bg-gray-200 text-gray-950 font-bold text-sm px-7 py-3.5 rounded-xl transition shadow-lg">Explore private chases</a>
                 <a href="https://borealone.com/aurora-photography/" id="hero-packages-link" class="w-full sm:w-auto inline-flex items-center justify-center border border-white/20 hover:border-white/50 bg-black/10 hover:bg-black/25 text-white font-semibold text-sm px-7 py-3.5 rounded-xl transition">Aurora photography sessions</a>
@@ -91,10 +80,24 @@ Chasing</h1>
     </header>
 
     <main class="flex-grow">
+        <section id="aurora-outlook" aria-live="polite" class="hidden max-w-5xl mx-auto px-4 -mt-10 md:-mt-14 relative z-10">
+            <div class="rounded-2xl border border-aurora/30 bg-[#08111c]/95 backdrop-blur p-5 md:p-6 shadow-2xl grid grid-cols-1 md:grid-cols-[1fr_auto] gap-5 items-center">
+                <div>
+                    <p data-ao="kicker" class="text-aurora text-xs font-bold tracking-[0.18em] uppercase">Tonight in Överkalix</p>
+                    <p data-ao="chance" class="mt-1 text-xl md:text-2xl font-semibold text-white"></p>
+                    <p data-ao="note" class="mt-1 text-sm text-gray-300"></p>
+                    <p data-ao="source" class="mt-2 text-[11px] text-gray-500"></p>
+                </div>
+                <dl class="flex gap-6 text-center">
+                    <div><dt data-ao="kpLabel" class="text-[11px] uppercase tracking-wider text-gray-500">Kp forecast</dt><dd data-ao="kp" class="mt-1 text-2xl font-light text-white">–</dd></div>
+                    <div><dt data-ao="cloudLabel" class="text-[11px] uppercase tracking-wider text-gray-500">Cloud cover</dt><dd data-ao="cloud" class="mt-1 text-2xl font-light text-white">–</dd></div>
+                </dl>
+            </div>
+        </section>
         <section class="max-w-6xl mx-auto px-4 py-16 md:py-24">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 items-center">
                 <div class="relative overflow-hidden rounded-2xl aspect-[4/3] border border-gray-800 shadow-2xl bg-gray-950 order-2 md:order-1">
-                    <img src="../media/images/aurora_2.jpg" id="intro-image" alt="Northern Lights photography in Överkalix" class="w-full h-full object-cover">
+                    <img src="../images/aurora/overkalix-800.webp" id="intro-image" alt="Northern Lights over Överkalix" class="w-full h-full object-cover">
                     <div class="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent"></div>
                     <span id="intro-image-caption" class="absolute left-4 bottom-4 text-xs tracking-wider text-white/90">Överkalix, Swedish Lapland</span>
                 </div>
@@ -111,29 +114,17 @@ Chasing</h1>
             <div class="max-w-6xl mx-auto px-4">
                 <div class="text-center max-w-3xl mx-auto mb-10 md:mb-12">
                     <p id="tour-eyebrow" class="text-aurora text-xs font-bold tracking-[0.18em] uppercase mb-4">Always private. Never shared.</p>
-                    <h2 id="tour-title" class="text-3xl md:text-4xl font-light text-white tracking-tight mb-4">Choose the chase that fits your night.</h2>
-                    <p id="tour-desc" class="text-sm md:text-base text-gray-400 leading-relaxed">Private Aurora Chasing from Överkalix, with selected partner departures from Kiruna. Each Överkalix departure is exclusively for your party, with room for up to three guests.</p>
-                    <p id="tour-privacy-note" class="mt-4 text-xs text-gray-500">Solo travellers are welcome. A two-guest minimum applies to each private departure. Only one private departure is offered each night.</p>
+                    <h2 id="tour-title" class="text-3xl md:text-4xl font-light text-white tracking-tight mb-4">One private chase, planned around your night.</h2>
+                    <p id="tour-desc" class="text-sm md:text-base text-gray-400 leading-relaxed">Private Aurora Chasing from Överkalix, and on request from Kiruna and other areas. Every departure is exclusively for your party, with room for up to four guests.</p>
+                    <p id="tour-privacy-note" class="mt-4 text-xs text-gray-500">Solo travellers are welcome, and there is no minimum group size. Minimum age is 8. Only one private departure is offered each night.</p>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 max-w-5xl mx-auto">
-                    <article class="rounded-2xl border border-gray-800 bg-[#090e19] p-6 md:p-8 shadow-xl flex flex-col">
-                        <p id="tour-short-label" class="text-xs font-bold tracking-[0.16em] uppercase text-gray-500 mb-5">A shorter private evening</p>
-                        <h3 id="tour-short-title" class="text-2xl font-semibold text-white">Private Aurora Chase</h3>
-                        <p id="tour-short-duration" class="mt-2 text-sm text-aurora font-semibold">Up to 3 hours</p>
-                        <p class="mt-4 mb-6"><span class="text-3xl font-light text-white">1,500 SEK</span><span id="tour-short-price-note" class="block mt-1 text-xs text-gray-500">Per person, including VAT</span></p>
-                        <p id="tour-short-desc" class="text-sm text-gray-400 leading-relaxed mb-6">Ideal for nights when the forecast looks promising close to Överkalix.</p>
-                        <ul class="space-y-3 text-sm text-gray-300 mb-8">
-                            <li class="flex gap-3"><span class="text-aurora">•</span><span id="tour-short-item-1">Pickup included from Yellow Aurora House or accommodations within 10 km of central Överkalix</span></li>
-                            <li class="flex gap-3"><span class="text-aurora">•</span><span id="tour-short-item-2">Up to 1 hour of travel in each direction</span></li>
-                            <li class="flex gap-3"><span class="text-aurora">•</span><span id="tour-short-item-3">Professional Aurora photos included, delivered in a private gallery within 72 hours</span></li>
-                        </ul>
-                        <a href="#request-date" data-request-experience="Private Aurora Chase, up to 3 hours" id="tour-short-cta" class="mt-auto inline-flex justify-center items-center w-full border border-gray-700 hover:border-gray-500 hover:bg-white/5 text-white font-semibold text-sm px-5 py-3 rounded-xl transition">Choose a date for the 3-hour chase</a>
-                    </article>
+                <div class="grid grid-cols-1 gap-6 max-w-xl mx-auto">
+                    
 
                     <article class="relative rounded-2xl border border-aurora/50 bg-gradient-to-b from-aurora/10 to-[#090e19] p-6 md:p-8 shadow-2xl shadow-aurora/5 flex flex-col">
-                        <span id="tour-long-badge" class="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap bg-aurora text-gray-950 text-[11px] font-extrabold uppercase tracking-widest px-3 py-1 rounded-full">Best value</span>
-                        <p id="tour-long-label" class="text-xs font-bold tracking-[0.16em] uppercase text-aurora/80 mb-5">More time to adapt</p>
+                        
+                        <p id="tour-long-label" class="text-xs font-bold tracking-[0.16em] uppercase text-aurora/80 mb-5">One private night, planned around the sky</p>
                         <h3 id="tour-long-title" class="text-2xl font-semibold text-white">Private Aurora Chase</h3>
                         <p id="tour-long-duration" class="mt-2 text-sm text-aurora font-semibold">Up to 6 hours</p>
                         <p class="mt-4 mb-6"><span class="text-3xl font-light text-white">2,000 SEK</span><span id="tour-long-price-note" class="block mt-1 text-xs text-gray-500">Per person, including VAT</span></p>
@@ -149,7 +140,7 @@ Chasing</h1>
                 <div class="max-w-5xl mx-auto mt-6 rounded-2xl border border-white/10 bg-black/15 px-6 py-5 text-sm text-gray-400 leading-relaxed">
                     <p id="tour-time-note">Tour start time is confirmed on the day and may fall between 16:00 and 20:00, depending on darkness, weather, and Aurora activity. Please keep your phone or WhatsApp available from the afternoon.</p>
                     <p id="tour-vat-note" class="mt-3 text-xs text-gray-500">All tour prices include VAT. The tour and photography are itemised at the applicable VAT rate on the invoice.</p>
-                    <p id="tour-location-note" class="mt-3 text-xs text-gray-500">The listed prices apply to departures from Överkalix. Kiruna departures are available on selected dates through partner arrangements; vehicle, meeting point, group size, and price are confirmed separately.</p>
+                    <p id="tour-location-note" class="mt-3 text-xs text-gray-500">The listed prices apply to departures from Överkalix. Kiruna and other areas have the same prices plus travel at 5.50 SEK per km, with possible discounts for larger groups.</p>
                 </div>
 
                 <section class="max-w-5xl mx-auto mt-8 md:mt-10" aria-labelledby="tour-details-title">
@@ -175,7 +166,7 @@ Chasing</h1>
                                 <span aria-hidden="true" class="tour-details-icon shrink-0 text-2xl leading-none text-aurora transition-transform duration-200">+</span>
                             </summary>
                             <div class="px-5 md:px-6 pb-5 text-sm text-gray-400 leading-relaxed">
-                                <p id="tour-included-text">Each Överkalix tour includes pickup from Yellow Aurora House or accommodation within 10 km of central Överkalix and guided driving during the tour. Professional Aurora photos are included. When conditions allow, we photograph your group beneath the Aurora and deliver a carefully edited selection in a private gallery within 72 hours. The final selection varies with conditions, time on location, and group size. Food, drinks, and winter clothing are not included.</p>
+                                <p id="tour-included-text">Each Överkalix tour includes pickup from Yellow Aurora House or accommodation within 10 km of central Överkalix, guided driving, a hot drink, and plenty of Aurora knowledge: how to read the forecast and how to photograph the lights yourself. Professional Aurora photos are included. When conditions allow, we photograph your group beneath the Aurora and deliver a carefully edited selection in a private gallery within 72 hours. Food and winter clothing are not included.</p>
                             </div>
                         </details>
                         <details class="tour-details group">
@@ -184,7 +175,7 @@ Chasing</h1>
                                 <span aria-hidden="true" class="tour-details-icon shrink-0 text-2xl leading-none text-aurora transition-transform duration-200">+</span>
                             </summary>
                             <div class="px-5 md:px-6 pb-5 text-sm text-gray-400 leading-relaxed">
-                                <p id="tour-locations-text">The listed prices apply to departures from Överkalix. Selected Kiruna dates are available through partner arrangements. Vehicle, meeting point, group size, and price are confirmed separately for each Kiruna booking.</p>
+                                <p id="tour-locations-text">The listed prices apply to departures from Överkalix. Tours from Kiruna and other areas have the same prices plus travel at 5.50 SEK per km. Discounts on travel are possible for larger groups, and the total is confirmed before you pay.</p>
                             </div>
                         </details>
                         <details class="tour-details group">
@@ -198,16 +189,50 @@ Chasing</h1>
                         </details>
                         <details class="tour-details group">
                             <summary class="cursor-pointer px-5 md:px-6 py-5 flex items-center justify-between gap-5 text-left hover:bg-white/[0.03] transition">
-                                <span id="tour-aurora-title" class="font-medium text-white">Aurora, weather, and cancellations</span>
+                                <span id="tour-aurora-title" class="font-medium text-white">Aurora, weather, payment, and cancellations</span>
                                 <span aria-hidden="true" class="tour-details-icon shrink-0 text-2xl leading-none text-aurora transition-transform duration-200">+</span>
                             </summary>
                             <div class="px-5 md:px-6 pb-5 text-sm text-gray-400 leading-relaxed space-y-3">
-                                <p id="tour-aurora-text-1">The Aurora needs darkness, clear skies, and solar activity. If the forecast does not show a reasonable, safe opportunity, we cancel before departure rather than run a poor night. When possible, we offer the next suitable date during your stay, subject to availability.</p>
+                                <p id="tour-aurora-text-1">Payment is made through a secure Stripe link once your night is confirmed. You can cancel free of charge up to 7 days before the tour; later cancellations are not refunded. If I cancel because the forecast shows no reasonable, safe opportunity, you get a full refund or the next suitable date during your stay.</p>
                                 <p id="tour-aurora-text-2">Its strength, colour, duration, and visibility can never be guaranteed. If a tour takes place, the full agreed price applies. There are no partial reductions based on the Aurora's appearance or visibility.</p>
                             </div>
                         </details>
                     </div>
                 </section>
+            </div>
+        </section>
+
+        <section aria-labelledby="nights-title" class="max-w-6xl mx-auto px-4 py-16 md:py-24">
+            <p data-tx="nightsKicker" class="text-aurora text-xs font-bold tracking-[0.18em] uppercase mb-4">Real nights</p>
+            <h2 id="nights-title" data-tx="nightsTitle" class="text-3xl md:text-4xl font-light text-white tracking-tight">This is what the night can look like.</h2>
+            <p data-tx="nightsDesc" class="mt-4 max-w-2xl text-gray-400 text-sm md:text-base leading-relaxed">Real people under the Aurora, photographed by Alex across Swedish Lapland. Shared with their permission.</p>
+            <div id="tour-nights" class="mt-8 grid grid-cols-2 md:grid-cols-6 gap-2 md:gap-3"></div>
+        </section>
+
+        <section aria-labelledby="guide-title" class="border-y border-gray-900 bg-[#080f1b]">
+            <div class="max-w-6xl mx-auto px-4 py-16 md:py-24 grid grid-cols-1 md:grid-cols-5 gap-10 md:gap-14 items-center">
+                <div class="md:col-span-2 relative overflow-hidden rounded-2xl aspect-[4/5] border border-gray-800 shadow-2xl">
+                    <img src="../images/aurora/kautokeino-800.webp" alt="Alex Correia beneath the Aurora and light pillars near Kautokeino, Norway" loading="lazy" class="absolute inset-0 h-full w-full object-cover">
+                    <a href="https://apod.nasa.gov/apod/ap220208.html" target="_blank" rel="noopener noreferrer" class="absolute inset-x-3 bottom-3 rounded-xl bg-black/70 backdrop-blur px-4 py-3 text-xs text-white hover:bg-black/85 transition">
+                        <span data-tx="apodBadge" class="block font-bold text-aurora">NASA Astronomy Picture of the Day</span>
+                        <span data-tx="apodCaption" class="block mt-1 text-gray-300">Self-portrait near Kautokeino · 8 February 2022</span>
+                    </a>
+                </div>
+                <div class="md:col-span-3">
+                    <p data-tx="guideKicker" class="text-aurora text-xs font-bold tracking-[0.18em] uppercase mb-4">Your guide</p>
+                    <h2 id="guide-title" data-tx="guideTitle" class="text-3xl md:text-4xl font-light text-white tracking-tight">Hi, I'm Alex.</h2>
+                    <p data-tx="guideText1" class="mt-5 text-gray-300 leading-relaxed"></p>
+                    <p data-tx="guideText2" class="mt-4 text-gray-400 leading-relaxed"></p>
+                    <ul class="mt-6 flex flex-wrap gap-2 text-xs text-gray-200">
+                        <li data-tx="guideTag1" class="bg-black/25 border border-white/10 px-3 py-1.5 rounded-full"></li>
+                        <li data-tx="guideTag2" class="bg-black/25 border border-white/10 px-3 py-1.5 rounded-full"></li>
+                        <li data-tx="guideTag3" class="bg-black/25 border border-white/10 px-3 py-1.5 rounded-full"></li>
+                    </ul>
+                    <div class="mt-7 flex flex-wrap gap-3">
+                        <a href="https://www.instagram.com/ivebeentolapland/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center border border-white/20 hover:border-white/50 text-white font-semibold text-sm px-5 py-3 rounded-xl transition">Instagram @ivebeentolapland</a>
+                        <a href="https://wa.me/46760076973" target="_blank" rel="noopener noreferrer" data-tx="whatsapp" class="inline-flex items-center justify-center border border-[#25D366]/60 bg-[#25D366]/10 hover:bg-[#25D366]/20 text-white font-semibold text-sm px-5 py-3 rounded-xl transition">Ask on WhatsApp</a>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -229,16 +254,16 @@ Chasing</h1>
         <section class="max-w-6xl mx-auto px-4 py-16 md:py-24">
             <div class="rounded-2xl overflow-hidden border border-gray-800 bg-gradient-to-r from-[#0b1620] to-[#090e19] grid grid-cols-1 md:grid-cols-5 shadow-2xl">
                 <div class="md:col-span-2 min-h-64 relative">
-                    <img src="../images/airbnb_cover.jpg" id="guest-image" alt="The Yellow Aurora House beneath the Northern Lights" class="absolute inset-0 h-full w-full object-cover">
+                    <img src="../images/house/house-aurora-800.webp" id="guest-image" loading="lazy" alt="The Yellow Aurora House beneath the Northern Lights" class="absolute inset-0 h-full w-full object-cover">
                     <div class="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-[#0b1620]/80"></div>
                 </div>
                 <div class="md:col-span-3 p-7 md:p-10">
                     <p id="guest-eyebrow" class="text-aurora text-xs font-bold tracking-[0.18em] uppercase mb-4">For Yellow Aurora House guests</p>
                     <h2 id="guest-title" class="text-2xl md:text-3xl font-light text-white tracking-tight mb-4">A little more flexibility during your stay.</h2>
-                    <p id="guest-desc" class="text-sm md:text-base text-gray-300 leading-relaxed mb-6">Staying at Yellow Aurora House? You receive priority scheduling and a preferred rate on private Aurora chases during your visit.</p>
+                    <p id="guest-desc" class="text-sm md:text-base text-gray-300 leading-relaxed mb-6">Staying at Yellow Aurora House? You get 20% off private Aurora chases and priority scheduling during your visit.</p>
                     <ul class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-gray-300 mb-7">
                         <li id="guest-item-1" class="border border-white/10 bg-black/15 rounded-lg p-3">Pickup from your door</li>
-                        <li id="guest-item-2" class="border border-white/10 bg-black/15 rounded-lg p-3">Preferred guest rate</li>
+                        <li id="guest-item-2" class="border border-white/10 bg-black/15 rounded-lg p-3">20% off for house guests</li>
                         <li id="guest-item-3" class="border border-white/10 bg-black/15 rounded-lg p-3">Priority scheduling when the night allows</li>
                     </ul>
                     <a href="#request-date" data-request-stay="Yellow Aurora House" id="guest-cta" class="inline-flex items-center justify-center text-aurora hover:text-white font-semibold text-sm transition">Choose a date as a Yellow Aurora House guest →</a>
@@ -277,18 +302,15 @@ Chasing</h1>
                         </div>
 
                         <div class="rounded-xl border border-white/10 bg-black/15 p-5 flex flex-col">
-                            <p id="calendar-experience-label" class="text-xs font-bold tracking-[0.15em] uppercase text-gray-500 mb-4">Choose a tour length</p>
+                            <p id="calendar-experience-label" class="text-xs font-bold tracking-[0.15em] uppercase text-gray-500 mb-4">Your private chase</p>
                             <div class="space-y-3">
-                                <button type="button" data-calendar-experience="Private Aurora Chase, up to 3 hours" class="calendar-experience-option w-full rounded-xl border border-gray-700 bg-black/15 p-4 text-left transition hover:border-gray-500">
-                                    <span id="calendar-short-title" class="block text-sm font-semibold text-white">Private Aurora Chase</span>
-                                    <span id="calendar-short-detail" class="block mt-1 text-xs text-gray-400">Up to 3 hours, 1,500 SEK per person</span>
-                                </button>
+                                
                                 <button type="button" data-calendar-experience="Private Aurora Chase, up to 6 hours" class="calendar-experience-option w-full rounded-xl border border-gray-700 bg-black/15 p-4 text-left transition hover:border-gray-500">
                                     <span id="calendar-long-title" class="block text-sm font-semibold text-white">Private Aurora Chase</span>
                                     <span id="calendar-long-detail" class="block mt-1 text-xs text-gray-400">Up to 6 hours, 2,000 SEK per person</span>
                                 </button>
                             </div>
-                            <p id="calendar-selection" class="mt-5 min-h-10 text-sm leading-relaxed text-gray-300" aria-live="polite">Choose a date and tour length to continue.</p>
+                            <p id="calendar-selection" class="mt-5 min-h-10 text-sm leading-relaxed text-gray-300" aria-live="polite">Choose a date to continue.</p>
                             <button id="calendar-continue" type="button" disabled class="mt-auto w-full rounded-xl bg-white px-5 py-3.5 text-sm font-bold text-gray-950 transition hover:bg-gray-200 disabled:cursor-not-allowed disabled:opacity-40">Continue with request</button>
                             <p id="calendar-note" class="mt-4 text-center text-xs leading-relaxed text-gray-500">This request does not reserve the night and no payment is taken at this stage.</p>
                         </div>
@@ -299,8 +321,17 @@ Chasing</h1>
     </main>
 
     <footer class="w-full py-10 text-center px-4 bg-[#070b14]">
+    <div class="mt-4 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm">
+      <a href="/yellow-aurora-house/" class="text-gray-300 hover:text-white">The Yellow Aurora House</a>
+      <a href="/aurora-experiences/" class="text-gray-300 hover:text-white">Aurora Chasing</a>
+      <a href="https://wa.me/46760076973" target="_blank" rel="noopener noreferrer" class="text-gray-300 hover:text-white">WhatsApp</a>
+      <a href="https://www.instagram.com/ivebeentolapland/" target="_blank" rel="noopener noreferrer" class="text-gray-300 hover:text-white">Instagram</a>
+      <a href="mailto:info@borealone.com" class="text-gray-300 hover:text-white">info@borealone.com</a>
+      <a href="/privacy/" class="text-gray-300 hover:text-white">Privacy</a>
+    </div>
         <p id="footer-rights" class="text-xs text-gray-600">© 2026 Boreal One AB. Registered in Sweden. All rights reserved.</p>
-    </footer>
+      <p class="mt-3 text-xs text-gray-500">Boreal One AB · Org.nr 559586-7903 · Överkalix, Sweden</p>
+  </footer>
 
     <script src="../book/shared/tour-availability.js"></script>
     <script>
@@ -310,7 +341,7 @@ Chasing</h1>
                 navGallery: "Lapland Gallery →",
                 heroEyebrow: "Swedish Lapland",
                 heroTitle: "Private Aurora\nChasing",
-                heroDesc: "Private Aurora Chasing from Överkalix, with selected partner departures in Kiruna.",
+                heroDesc: "Private Aurora Chasing from Överkalix for up to four guests. Kiruna and other areas on request.",
                 heroCta: "Explore private chases",
                 heroPackagesLink: "Aurora photography sessions",
                 heroNote: "Personal. Private. Planned for the conditions.",
@@ -353,9 +384,9 @@ Chasing</h1>
                 photoDesc: "Choose a session at Yellow Aurora House or at your preferred place within 20 km of central Överkalix. It is a dedicated photography session, not a guided chase.",
                 photoCta: "Explore private photography sessions →",
                 tourEyebrow: "Always private. Never shared.",
-                tourTitle: "Choose the chase that fits your night.",
-                tourDesc: "Private Aurora Chasing from Överkalix, with selected partner departures from Kiruna. Each Överkalix departure is exclusively for your party, with room for up to three guests.",
-                tourPrivacyNote: "Solo travellers are welcome. A two-guest minimum applies to each private departure. Only one private departure is offered each night.",
+                tourTitle: "One private chase, planned around your night.",
+                tourDesc: "Private Aurora Chasing from Överkalix, and on request from Kiruna and other areas. Every departure is exclusively for your party, with room for up to four guests.",
+                tourPrivacyNote: "Solo travellers are welcome, and there is no minimum group size. Minimum age is 8. Only one private departure is offered each night.",
                 tourShortLabel: "A shorter private evening",
                 tourShortTitle: "Private Aurora Chase",
                 tourShortDuration: "Up to 3 hours",
@@ -366,7 +397,7 @@ Chasing</h1>
                 tourShortItem3: "Professional Aurora photos included, delivered in a private gallery within 72 hours",
                 tourShortCta: "Choose a date for the 3-hour chase",
                 tourLongBadge: "Best value",
-                tourLongLabel: "More time to adapt",
+                tourLongLabel: "One private night, planned around the sky",
                 tourLongTitle: "Private Aurora Chase",
                 tourLongDuration: "Up to 6 hours",
                 tourLongPriceNote: "Per person, including VAT",
@@ -377,26 +408,26 @@ Chasing</h1>
                 tourLongCta: "Choose a date for the 6-hour chase",
                 tourTimeNote: "Tour start time is confirmed on the day and may fall between 16:00 and 20:00, depending on darkness, weather, and Aurora activity. Please keep your phone or WhatsApp available from the afternoon.",
                 tourVatNote: "All tour prices include VAT. The tour and photography are itemised at the applicable VAT rate on the invoice.",
-                tourLocationNote: "The listed prices apply to departures from Överkalix. Kiruna departures are available on selected dates through partner arrangements; vehicle, meeting point, group size, and price are confirmed separately.",
+                tourLocationNote: "The listed prices apply to departures from Överkalix. Kiruna and other areas have the same prices plus travel at 5.50 SEK per km, with possible discounts for larger groups.",
                 tourDetailsEyebrow: "Tour details",
                 tourDetailsTitle: "Everything you need to know before the evening.",
                 tourDetailsIntro: "Clear expectations make for a better private experience.",
                 tourHowTitle: "How private Aurora Chasing works",
                 tourHowText: "The chase is entirely private for your party. The start time is decided on the day, normally between 16:00 and 20:00, based on darkness, cloud cover, and Aurora activity. We use the latest forecast to choose the most suitable route. Only one private departure is offered each night.",
                 tourIncludedTitle: "What is included",
-                tourIncludedText: "Each Överkalix tour includes pickup from Yellow Aurora House or accommodation within 10 km of central Överkalix and guided driving during the tour. Professional Aurora photos are included. When conditions allow, we photograph your group beneath the Aurora and deliver a carefully edited selection in a private gallery within 72 hours. The final selection varies with conditions, time on location, and group size. Food, drinks, and winter clothing are not included.",
+                tourIncludedText: "Each Överkalix tour includes pickup from Yellow Aurora House or accommodation within 10 km of central Överkalix, guided driving, a hot drink, and plenty of Aurora knowledge: how to read the forecast and how to photograph the lights yourself. Professional Aurora photos are included. When conditions allow, we photograph your group beneath the Aurora and deliver a carefully edited selection in a private gallery within 72 hours. Food and winter clothing are not included.",
                 tourLocationsTitle: "Departure locations",
-                tourLocationsText: "The listed prices apply to departures from Överkalix. Selected Kiruna dates are available through partner arrangements. Vehicle, meeting point, group size, and price are confirmed separately for each Kiruna booking.",
+                tourLocationsText: "The listed prices apply to departures from Överkalix. Tours from Kiruna and other areas have the same prices plus travel at 5.50 SEK per km. Discounts on travel are possible for larger groups, and the total is confirmed before you pay.",
                 tourBringTitle: "What to bring",
                 tourBringText: "Dress in warm layers and bring gloves, a hat, and insulated winter boots suitable for standing outdoors. You are welcome to bring water or a snack if you wish.",
-                tourAuroraTitle: "Aurora, weather, and cancellations",
-                tourAuroraText1: "The Aurora needs darkness, clear skies, and solar activity. If the forecast does not show a reasonable, safe opportunity, we cancel before departure rather than run a poor night. When possible, we offer the next suitable date during your stay, subject to availability.",
+                tourAuroraTitle: "Aurora, weather, payment, and cancellations",
+                tourAuroraText1: "Payment is made through a secure Stripe link once your night is confirmed. You can cancel free of charge up to 7 days before the tour; later cancellations are not refunded. If I cancel because the forecast shows no reasonable, safe opportunity, you get a full refund or the next suitable date during your stay.",
                 tourAuroraText2: "Its strength, colour, duration, and visibility can never be guaranteed. If a tour takes place, the full agreed price applies. There are no partial reductions based on the Aurora's appearance or visibility.",
                 guestEyebrow: "For Yellow Aurora House guests",
                 guestTitle: "A little more flexibility during your stay.",
-                guestDesc: "Staying at Yellow Aurora House? You receive priority scheduling and a preferred rate on private Aurora chases during your visit.",
+                guestDesc: "Staying at Yellow Aurora House? You get 20% off private Aurora chases and priority scheduling during your visit.",
                 guestItem1: "Pickup from your door",
-                guestItem2: "Preferred guest rate",
+                guestItem2: "20% off for house guests",
                 guestItem3: "Priority scheduling when the night allows",
                 guestCta: "Choose a date as a Yellow Aurora House guest →",
                 noticeEyebrow: "Important to know",
@@ -409,12 +440,12 @@ Chasing</h1>
                 calendarLoading: "Checking dates...", calendarError: "We could not check the dates. Please reload the page or email info@borealone.com.", calendarUnavailable: "Unavailable",
                 calendarPrevious: "Previous month",
                 calendarNext: "Next month",
-                calendarExperienceLabel: "Choose a tour length",
+                calendarExperienceLabel: "Your private chase",
                 calendarShortTitle: "Private Aurora Chase",
                 calendarShortDetail: "Up to 3 hours, 1,500 SEK per person",
                 calendarLongTitle: "Private Aurora Chase",
                 calendarLongDetail: "Up to 6 hours, 2,000 SEK per person",
-                calendarSelectionEmpty: "Choose a date and tour length to continue.",
+                calendarSelectionEmpty: "Choose a date to continue.",
                 calendarSelection: "Selected: {date} · {experience}",
                 calendarContinue: "Continue with request",
                 calendarNote: "This request does not reserve the night and no payment is taken at this stage.",
@@ -425,7 +456,7 @@ Chasing</h1>
                 navGallery: "Lapplandssamlingen →",
                 heroEyebrow: "Svenska Lappland",
                 heroTitle: "Privat\nnorrskensjakt",
-                heroDesc: "Privat norrskensjakt från Överkalix, med utvalda partneravgångar från Kiruna.",
+                heroDesc: "Privat norrskensjakt från Överkalix för upp till fyra gäster. Kiruna och andra områden på förfrågan.",
                 heroCta: "Utforska privata norrskensturer",
                 heroPackagesLink: "Norrskensfotografering",
                 heroNote: "Personligt. Privat. Anpassat efter förhållandena.",
@@ -468,9 +499,9 @@ Chasing</h1>
                 photoDesc: "Välj en session vid Yellow Aurora House eller på en plats du föredrar inom 20 km från centrala Överkalix. Det är en fotografering, inte en guidad norrskensjakt.",
                 photoCta: "Utforska privata fotosessioner →",
                 tourEyebrow: "Alltid privat. Aldrig delad.",
-                tourTitle: "Välj den tur som passar din kväll.",
-                tourDesc: "Privata norrskensturer från Överkalix, med utvalda partneravgångar från Kiruna. Varje avgång från Överkalix är endast för ert sällskap, med plats för upp till tre gäster.",
-                tourPrivacyNote: "Ensamresenärer är välkomna. Minst två betalande gäster gäller för varje privat tur. Vi erbjuder bara en privat tur per kväll.",
+                tourTitle: "En privat tur, planerad efter din kväll.",
+                tourDesc: "Privata norrskensturer från Överkalix, och på förfrågan från Kiruna och andra områden. Varje avgång är endast för ert sällskap, med plats för upp till fyra gäster.",
+                tourPrivacyNote: "Ensamresenärer är välkomna och det finns ingen minsta gruppstorlek. Lägsta ålder är 8 år. Endast en privat avgång erbjuds varje kväll.",
                 tourShortLabel: "En kortare privat kväll",
                 tourShortTitle: "Privat norrskenstur",
                 tourShortDuration: "Upp till 3 timmar",
@@ -481,7 +512,7 @@ Chasing</h1>
                 tourShortItem3: "Professionella norrskensbilder ingår och levereras i ett privat onlinegalleri inom 72 timmar",
                 tourShortCta: "Välj ett datum för 3-timmarsturen",
                 tourLongBadge: "Mest för pengarna",
-                tourLongLabel: "Mer tid att anpassa sig",
+                tourLongLabel: "En privat kväll, planerad efter himlen",
                 tourLongTitle: "Privat norrskenstur",
                 tourLongDuration: "Upp till 6 timmar",
                 tourLongPriceNote: "Per person, inklusive moms",
@@ -492,26 +523,26 @@ Chasing</h1>
                 tourLongCta: "Välj ett datum för 6-timmarsturen",
                 tourTimeNote: "Starttiden bekräftas samma dag och kan ligga mellan 16.00 och 20.00, beroende på mörker, väder och norrskensaktivitet. Håll telefon eller WhatsApp tillgänglig från eftermiddagen.",
                 tourVatNote: "Alla priser för turer inkluderar moms. Tur och fotografi specificeras med tillämplig momssats på fakturan.",
-                tourLocationNote: "De angivna priserna gäller avgångar från Överkalix. Avgångar från Kiruna erbjuds vissa datum genom utvalda samarbeten. Fordon, mötesplats, gruppstorlek och pris bekräftas separat.",
+                tourLocationNote: "De angivna priserna gäller avgångar från Överkalix. Kiruna och andra områden har samma priser plus resa för 5,50 SEK per km, med möjlig rabatt för större grupper.",
                 tourDetailsEyebrow: "Information om turen",
                 tourDetailsTitle: "Allt du behöver veta före kvällen.",
                 tourDetailsIntro: "Tydliga förväntningar ger en bättre privat upplevelse.",
                 tourHowTitle: "Så fungerar en privat norrskenstur",
                 tourHowText: "Turen är helt privat för ert sällskap. Starttiden bestäms samma dag, normalt mellan 16.00 och 20.00, utifrån mörker, molnprognos och norrskensaktivitet. Vi använder den senaste prognosen för att välja den lämpligaste rutten. Endast en privat tur erbjuds per kväll.",
                 tourIncludedTitle: "Detta ingår",
-                tourIncludedText: "Varje tur från Överkalix omfattar hämtning från Yellow Aurora House eller boenden inom 10 km från centrala Överkalix samt guidning och transport under turen. Professionella norrskensbilder ingår. När förhållandena tillåter fotograferar vi ert sällskap under norrskenet och levererar ett omsorgsfullt redigerat urval i ett privat onlinegalleri inom 72 timmar. Det slutliga urvalet varierar beroende på förhållanden, tid på plats och gruppstorlek. Mat, dryck och vinterkläder ingår inte.",
+                tourIncludedText: "Varje tur från Överkalix omfattar hämtning från Yellow Aurora House eller boende inom 10 km från centrala Överkalix, guidad körning, en varm dryck och massor av norrskenskunskap: hur du läser prognosen och hur du själv fotograferar ljuset. Professionella norrskensbilder ingår. När förhållandena tillåter fotograferar vi er grupp under norrskenet och levererar ett noggrant redigerat urval i ett privat galleri inom 72 timmar. Mat och vinterkläder ingår inte.",
                 tourLocationsTitle: "Avgångsplatser",
-                tourLocationsText: "De angivna priserna gäller avgångar från Överkalix. Utvalda datum i Kiruna erbjuds genom samarbeten. Fordon, mötesplats, gruppstorlek och pris bekräftas separat för varje bokning i Kiruna.",
+                tourLocationsText: "De angivna priserna gäller avgångar från Överkalix. Turer från Kiruna och andra områden har samma priser plus resa för 5,50 SEK per km. Rabatt på resan är möjlig för större grupper, och totalpriset bekräftas innan du betalar.",
                 tourBringTitle: "Ta med dig",
                 tourBringText: "Klä dig i varma lager och ta med handskar, mössa och isolerade vinterkängor som passar för att stå utomhus. Du är välkommen att ta med vatten eller något litet att äta om du vill.",
-                tourAuroraTitle: "Norrsken, väder och inställda turer",
-                tourAuroraText1: "Norrsken kräver mörker, klar himmel och solaktivitet. Om prognosen inte ger en rimlig och säker möjlighet ställer vi in före avresa i stället för att genomföra en dålig kväll. När det är möjligt erbjuder vi nästa lämpliga datum under din vistelse, i mån av tillgänglighet.",
+                tourAuroraTitle: "Norrsken, väder, betalning och avbokning",
+                tourAuroraText1: "Betalning sker via en säker Stripe-länk när kvällen är bekräftad. Du kan avboka kostnadsfritt fram till 7 dagar före turen; senare avbokningar återbetalas inte. Om jag ställer in för att prognosen inte visar någon rimlig och säker möjlighet får du full återbetalning eller nästa lämpliga datum under din vistelse.",
                 tourAuroraText2: "Norrskenets styrka, färg, varaktighet och synlighet kan aldrig garanteras. När turen genomförs gäller hela det överenskomna priset. Ingen delåterbetalning eller prisreduktion ges baserat på norrskenets utseende eller synlighet.",
                 guestEyebrow: "För gäster på Yellow Aurora House",
                 guestTitle: "Lite mer flexibilitet under din vistelse.",
-                guestDesc: "Bor du på Yellow Aurora House? Du får prioriterad planering och ett förmånligt pris på privata norrskensturer under din vistelse.",
+                guestDesc: "Bor du på Yellow Aurora House? Du får 20 % rabatt på privata norrskensturer och prioriterad planering under ditt besök.",
                 guestItem1: "Hämtning vid dörren",
-                guestItem2: "Förmånligt gästpris",
+                guestItem2: "20 % rabatt för husets gäster",
                 guestItem3: "Prioriterad planering när kvällen tillåter",
                 guestCta: "Välj ett datum som gäst på Yellow Aurora House →",
                 noticeEyebrow: "Bra att veta",
@@ -524,12 +555,12 @@ Chasing</h1>
                 calendarLoading: "Kontrollerar datum...", calendarError: "Datumen kunde inte kontrolleras. Ladda om sidan eller mejla info@borealone.com.", calendarUnavailable: "Inte tillgängligt",
                 calendarPrevious: "Föregående månad",
                 calendarNext: "Nästa månad",
-                calendarExperienceLabel: "Välj turens längd",
+                calendarExperienceLabel: "Din privata tur",
                 calendarShortTitle: "Privat norrskenstur",
                 calendarShortDetail: "Upp till 3 timmar, 1 500 SEK per person",
                 calendarLongTitle: "Privat norrskenstur",
                 calendarLongDetail: "Upp till 6 timmar, 2 000 SEK per person",
-                calendarSelectionEmpty: "Välj ett datum och en turlängd för att fortsätta.",
+                calendarSelectionEmpty: "Välj ett datum för att fortsätta.",
                 calendarSelection: "Valt: {date} · {experience}",
                 calendarContinue: "Fortsätt med förfrågan",
                 calendarNote: "Förfrågan reserverar inte kvällen och ingen betalning tas i detta steg.",
@@ -540,7 +571,7 @@ Chasing</h1>
                 navGallery: "Galeria da Lapônia →",
                 heroEyebrow: "Lapônia Sueca",
                 heroTitle: "Caçada Privativa\nde Aurora",
-                heroDesc: "Caçadas privativas de Aurora saindo de Överkalix, com saídas selecionadas por parceiros em Kiruna.",
+                heroDesc: "Caçadas privadas à Aurora saindo de Överkalix, para até quatro pessoas. Kiruna e outras regiões sob consulta.",
                 heroCta: "Conheça as caçadas privadas",
                 heroPackagesLink: "Sessões de fotografia de Aurora",
                 heroNote: "Pessoal. Privado. Planejado conforme as condições.",
@@ -583,9 +614,9 @@ Chasing</h1>
                 photoDesc: "Escolha uma sessão na Yellow Aurora House ou em um local de sua preferência em um raio de 20 km do centro de Överkalix. É uma sessão de fotografia, não uma caçada guiada.",
                 photoCta: "Conhecer sessões privativas de fotografia →",
                 tourEyebrow: "Sempre privado. Nunca compartilhado.",
-                tourTitle: "Escolha a caçada que combina com a sua noite.",
-                tourDesc: "Caçadas privadas à Aurora saindo de Överkalix, com saídas selecionadas por parceiros em Kiruna. Cada saída de Överkalix é exclusivamente para o seu grupo, com espaço para até três hóspedes.",
-                tourPrivacyNote: "Viajantes solo são bem-vindos. Cada saída privada exige o mínimo de duas pessoas pagantes. Oferecemos apenas uma saída privada por noite.",
+                tourTitle: "Uma caçada privada, planejada para a sua noite.",
+                tourDesc: "Caçadas privadas à Aurora saindo de Överkalix e, sob consulta, de Kiruna e outras regiões. Cada saída é exclusiva para o seu grupo, com espaço para até quatro pessoas.",
+                tourPrivacyNote: "Viajantes sozinhos são bem-vindos e não há número mínimo de pessoas. Idade mínima de 8 anos. Só uma saída privada é oferecida por noite.",
                 tourShortLabel: "Uma noite privada mais curta",
                 tourShortTitle: "Caçada Privada à Aurora",
                 tourShortDuration: "Até 3 horas",
@@ -596,7 +627,7 @@ Chasing</h1>
                 tourShortItem3: "Fotos profissionais da Aurora incluídas, entregues em uma galeria privada em até 72 horas",
                 tourShortCta: "Escolha uma data para a caçada de 3 horas",
                 tourLongBadge: "Melhor custo-benefício",
-                tourLongLabel: "Mais tempo para se adaptar",
+                tourLongLabel: "Uma noite privada, planejada conforme o céu",
                 tourLongTitle: "Caçada Privada à Aurora",
                 tourLongDuration: "Até 6 horas",
                 tourLongPriceNote: "Por pessoa, com IVA incluído",
@@ -607,26 +638,26 @@ Chasing</h1>
                 tourLongCta: "Escolha uma data para a caçada de 6 horas",
                 tourTimeNote: "O horário de início é confirmado no dia do tour e pode ficar entre 16:00 e 20:00, conforme a escuridão, o clima e a atividade da Aurora. Mantenha seu telefone ou WhatsApp disponível a partir da tarde.",
                 tourVatNote: "Todos os preços dos tours incluem IVA. O tour e a fotografia são discriminados na fatura com a alíquota de IVA aplicável.",
-                tourLocationNote: "Os preços informados se aplicam a saídas de Överkalix. Saídas de Kiruna estão disponíveis em datas selecionadas por meio de parceiros. Veículo, ponto de encontro, tamanho do grupo e preço são confirmados separadamente.",
+                tourLocationNote: "Os preços informados valem para saídas de Överkalix. Kiruna e outras regiões têm os mesmos preços mais o deslocamento de 5,50 SEK por km, com possíveis descontos para grupos maiores.",
                 tourDetailsEyebrow: "Detalhes do tour",
                 tourDetailsTitle: "Tudo que você precisa saber antes da noite.",
                 tourDetailsIntro: "Expectativas claras tornam a experiência privada ainda melhor.",
                 tourHowTitle: "Como funciona a caçada privada à Aurora",
                 tourHowText: "A caçada é inteiramente privada para o seu grupo. O horário de início é decidido no dia, normalmente entre 16:00 e 20:00, conforme a escuridão, a cobertura de nuvens e a atividade da Aurora. Usamos a previsão mais recente para escolher a rota mais adequada. Oferecemos apenas uma saída privada por noite.",
                 tourIncludedTitle: "O que está incluído",
-                tourIncludedText: "Cada tour saindo de Överkalix inclui retirada na Yellow Aurora House ou em hospedagens a até 10 km do centro de Överkalix e condução guiada durante o tour. Fotos profissionais da Aurora estão incluídas. Quando as condições permitirem, fotografamos o seu grupo sob a Aurora e entregamos uma seleção cuidadosamente editada em uma galeria privada em até 72 horas. A seleção final varia conforme as condições, o tempo no local e o tamanho do grupo. Alimentação, bebidas e roupas de inverno não estão incluídas.",
+                tourIncludedText: "Cada tour saindo de Överkalix inclui busca na Yellow Aurora House ou em hospedagens a até 10 km do centro de Överkalix, condução guiada, uma bebida quente e muito conhecimento sobre a Aurora: como ler a previsão e como fotografar as luzes você mesmo. Fotos profissionais da Aurora estão incluídas. Quando as condições permitem, fotografamos seu grupo sob a Aurora e entregamos uma seleção editada com cuidado numa galeria privada em até 72 horas. Comida e roupas de inverno não estão incluídas.",
                 tourLocationsTitle: "Locais de saída",
-                tourLocationsText: "Os preços informados se aplicam a saídas de Överkalix. Datas selecionadas em Kiruna estão disponíveis por meio de parceiros. Veículo, ponto de encontro, tamanho do grupo e preço são confirmados separadamente para cada reserva em Kiruna.",
+                tourLocationsText: "Os preços informados valem para saídas de Överkalix. Tours saindo de Kiruna e outras regiões têm os mesmos preços mais o deslocamento de 5,50 SEK por km. Descontos no deslocamento são possíveis para grupos maiores, e o total é confirmado antes do pagamento.",
                 tourBringTitle: "O que levar",
                 tourBringText: "Vista-se em camadas quentes e leve luvas, gorro e botas de inverno isoladas, adequadas para ficar ao ar livre. Se desejar, você pode levar água ou um lanche.",
-                tourAuroraTitle: "Aurora, clima e cancelamentos",
-                tourAuroraText1: "A Aurora requer escuridão, céu limpo e atividade solar. Se a previsão não indicar uma oportunidade razoável e segura, cancelamos antes da saída, em vez de realizar uma noite ruim. Sempre que possível, oferecemos a próxima data adequada durante a estadia, sujeito à disponibilidade.",
+                tourAuroraTitle: "Aurora, clima, pagamento e cancelamentos",
+                tourAuroraText1: "O pagamento é feito por um link seguro do Stripe depois que a noite é confirmada. Você pode cancelar sem custo até 7 dias antes do tour; cancelamentos depois disso não são reembolsados. Se eu cancelar porque a previsão não mostra uma oportunidade razoável e segura, você recebe o reembolso integral ou a próxima data adequada durante sua estadia.",
                 tourAuroraText2: "A intensidade, a cor, a duração e a visibilidade da Aurora nunca podem ser garantidas. Se o tour acontecer, o preço total combinado será aplicado. Não há redução parcial baseada na aparência ou na visibilidade da Aurora.",
                 guestEyebrow: "Para hóspedes da Yellow Aurora House",
                 guestTitle: "Um pouco mais de flexibilidade durante sua estadia.",
-                guestDesc: "Você está hospedado na Yellow Aurora House? Você recebe prioridade de agendamento e uma tarifa especial nas caçadas privadas à Aurora durante sua visita.",
+                guestDesc: "Está hospedado na Yellow Aurora House? Você tem 20% de desconto nas caçadas privadas à Aurora e prioridade de agenda durante a visita.",
                 guestItem1: "Retirada na sua porta",
-                guestItem2: "Tarifa especial para hóspedes",
+                guestItem2: "20% de desconto para hóspedes",
                 guestItem3: "Prioridade de agendamento quando a noite permitir",
                 guestCta: "Escolha uma data como hóspede da Yellow Aurora House →",
                 noticeEyebrow: "Importante saber",
@@ -639,12 +670,12 @@ Chasing</h1>
                 calendarLoading: "Conferindo datas...", calendarError: "Não foi possível conferir as datas. Recarregue a página ou envie um e-mail para info@borealone.com.", calendarUnavailable: "Indisponível",
                 calendarPrevious: "Mês anterior",
                 calendarNext: "Próximo mês",
-                calendarExperienceLabel: "Escolha a duração do tour",
+                calendarExperienceLabel: "Sua caçada privada",
                 calendarShortTitle: "Caçada Privativa à Aurora",
                 calendarShortDetail: "Até 3 horas, 1.500 SEK por pessoa",
                 calendarLongTitle: "Caçada Privativa à Aurora",
                 calendarLongDetail: "Até 6 horas, 2.000 SEK por pessoa",
-                calendarSelectionEmpty: "Escolha uma data e a duração para continuar.",
+                calendarSelectionEmpty: "Escolha uma data para continuar.",
                 calendarSelection: "Selecionado: {date} · {experience}",
                 calendarContinue: "Continuar com a solicitação",
                 calendarNote: "A solicitação não reserva a noite e nenhum pagamento é feito nesta etapa.",
@@ -783,6 +814,7 @@ Chasing</h1>
                 }
             });
             localStorage.setItem('preferred-lang', lang);
+            document.dispatchEvent(new CustomEvent('boreal:language', { detail: lang }));
         }
 
         const requestCalendarLocale = { en: 'en-GB', sv: 'sv-SE', pt: 'pt-BR' };
@@ -796,7 +828,7 @@ Chasing</h1>
         let calendarLanguage = 'en';
         let requestCalendarMonth;
         let selectedRequestDate = '';
-        let selectedRequestExperience = '';
+        let selectedRequestExperience = 'Private Aurora Chase, up to 6 hours';
         let selectedRequestStay = '';
         const tourAvailability = window.borealTourAvailability;
         document.addEventListener('boreal:tour-availability', renderRequestCalendar);
@@ -964,5 +996,8 @@ Chasing</h1>
             setLanguage(savedLang && translations[savedLang] ? savedLang : (translations[browserLang] ? browserLang : 'en'));
         });
     </script>
+    <script type="module" src="./tour-extras.mjs"></script>
+    <script type="module" src="/assets/aurora-outlook.mjs"></script>
+  <script type="module" src="/assets/nav.mjs"></script>
 </body>
 </html>

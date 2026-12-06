@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <title>Arrival: The Yellow Aurora House</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex,follow" />
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/assets/site.css">
 </head>
 
 <body class="bg-slate-950 text-slate-100 min-h-screen flex items-center justify-center">
@@ -63,6 +63,21 @@
         <p id="intro" class="text-sm text-slate-200">
           Welcome! Here is everything you need to arrive comfortably at The Yellow Aurora House.
         </p>
+
+        <!-- QUICK ACTIONS -->
+        <section aria-label="Quick links" class="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <a href="https://www.google.com/maps/search/?api=1&query=66.37437%2C22.71026" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 rounded-xl bg-white px-4 py-3 text-sm font-bold text-slate-950 hover:bg-slate-200 transition">📍 <span data-ax="maps">Open in Maps</span></a>
+          <a href="https://wa.me/46760076973" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 rounded-xl border border-[#25D366]/60 bg-[#25D366]/10 px-4 py-3 text-sm font-bold text-white hover:bg-[#25D366]/20 transition">💬 <span data-ax="whatsapp">WhatsApp the host</span></a>
+          <a href="../departure/" class="flex items-center justify-center gap-2 rounded-xl border border-slate-600 px-4 py-3 text-sm font-bold text-white hover:border-slate-400 transition">🧳 <span data-ax="departure">Check-out guide</span></a>
+        </section>
+        <p class="mt-3 text-xs text-slate-400"><span data-ax="address">Address</span>: Gyljen Backgränd 2, 956 91 Överkalix · <a href="https://maps.apple.com/?q=The%20Yellow%20Aurora%20House&ll=66.37437,22.71026" target="_blank" rel="noopener noreferrer" class="underline hover:text-white">Apple Maps</a></p>
+        <nav aria-label="On this page" class="mt-3 flex flex-wrap gap-2 text-xs">
+          <a href="#keypad" data-ax="jumpDoor" class="rounded-full border border-slate-700 px-3 py-1.5 text-slate-200 hover:border-slate-400">Door code</a>
+          <a href="#wifi" data-ax="jumpWifi" class="rounded-full border border-slate-700 px-3 py-1.5 text-slate-200 hover:border-slate-400">Wi-Fi</a>
+          <a href="#sauna" data-ax="jumpSauna" class="rounded-full border border-slate-700 px-3 py-1.5 text-slate-200 hover:border-slate-400">Sauna</a>
+          <a href="#help" data-ax="jumpHelp" class="rounded-full border border-slate-700 px-3 py-1.5 text-slate-200 hover:border-slate-400">Help</a>
+          <a href="../things-to-do-in-overkalix/" data-ax="jumpLocal" class="rounded-full border border-slate-700 px-3 py-1.5 text-slate-200 hover:border-slate-400">Things to do nearby</a>
+        </nav>
       </div>
 
       <!-- CHECK-IN TOP -->
@@ -102,7 +117,7 @@
         </section>
 
         <!-- CARD 3: KEYPAD -->
-        <section class="bg-slate-900/80 border border-slate-800 rounded-xl shadow-xl overflow-hidden">
+        <section id="keypad" class="scroll-mt-4 bg-slate-900/80 border border-slate-800 rounded-xl shadow-xl overflow-hidden">
           <img src="keypad.jpg" class="w-full h-56 object-cover">
           <div class="px-4 py-3">
             <h2 id="photo3Title" class="text-sm font-semibold text-slate-100">Entrance keypad</h2>
@@ -111,7 +126,7 @@
         </section>
 
         <!-- WI-FI -->
-        <section class="bg-cyan-950/35 border border-cyan-300/25 rounded-xl px-4 py-3">
+        <section id="wifi" class="scroll-mt-4 bg-cyan-950/35 border border-cyan-300/25 rounded-xl px-4 py-3">
           <h2 id="wifiTitle" class="text-sm font-semibold text-slate-100 flex items-center gap-2">
             <span>📶</span><span>Wi-Fi</span>
           </h2>
@@ -119,7 +134,7 @@
         </section>
 
         <!-- SAUNA -->
-        <section class="bg-orange-100 border border-orange-300 rounded-xl px-4 py-3 shadow-lg shadow-orange-950/20">
+        <section id="sauna" class="scroll-mt-4 bg-orange-100 border border-orange-300 rounded-xl px-4 py-3 shadow-lg shadow-orange-950/20">
           <h2 class="text-sm font-semibold text-orange-950 flex items-center gap-2">
             <span aria-hidden="true">🔥</span><span id="saunaTitle">Sauna</span>
           </h2>
@@ -144,11 +159,15 @@
         </section>
 
         <!-- CONTACT -->
-        <section class="bg-slate-900/80 border border-slate-800 rounded-xl px-4 py-3">
+        <section id="help" class="scroll-mt-4 bg-slate-900/80 border border-slate-800 rounded-xl px-4 py-3">
           <h2 id="contactTitle" class="text-sm font-semibold text-slate-100 flex items-center gap-2">
             💬 Need help?
           </h2>
           <div id="contactText" class="text-xs text-slate-300 mt-1"></div>
+          <div class="mt-3 flex flex-wrap gap-2">
+            <a href="https://wa.me/46760076973" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-[#25D366]/60 bg-[#25D366]/10 px-3 py-2 text-xs font-bold text-white">WhatsApp +46 76 007 69 73</a>
+            <a href="tel:112" class="rounded-lg border border-red-400/50 bg-red-500/10 px-3 py-2 text-xs font-bold text-white"><span data-ax="emergency">Emergency</span>: 112</a>
+          </div>
         </section>
 
       </div>
@@ -552,6 +571,23 @@
 
     const savedLang = localStorage.getItem("arrivalLang") || "en";
     applyLanguage(savedLang);
+  </script>
+  <script>
+    (() => {
+      const text = {
+        en: { maps: 'Open in Maps', whatsapp: 'WhatsApp the host', departure: 'Check-out guide', address: 'Address', jumpDoor: 'Door code', jumpWifi: 'Wi-Fi', jumpSauna: 'Sauna', jumpHelp: 'Help', jumpLocal: 'Things to do nearby', emergency: 'Emergency' },
+        de: { maps: 'In Karten öffnen', whatsapp: 'Gastgeber per WhatsApp', departure: 'Check-out-Anleitung', address: 'Adresse', jumpDoor: 'Türcode', jumpWifi: 'WLAN', jumpSauna: 'Sauna', jumpHelp: 'Hilfe', jumpLocal: 'Aktivitäten in der Nähe', emergency: 'Notruf' },
+        pt: { maps: 'Abrir no mapa', whatsapp: 'WhatsApp do anfitrião', departure: 'Guia de check-out', address: 'Endereço', jumpDoor: 'Código da porta', jumpWifi: 'Wi-Fi', jumpSauna: 'Sauna', jumpHelp: 'Ajuda', jumpLocal: 'O que fazer por perto', emergency: 'Emergência' },
+        sv: { maps: 'Öppna i kartan', whatsapp: 'WhatsApp till värden', departure: 'Utcheckningsguide', address: 'Adress', jumpDoor: 'Dörrkod', jumpWifi: 'Wi-Fi', jumpSauna: 'Bastu', jumpHelp: 'Hjälp', jumpLocal: 'Att göra i närheten', emergency: 'Nödnummer' },
+        es: { maps: 'Abrir en el mapa', whatsapp: 'WhatsApp del anfitrión', departure: 'Guía de salida', address: 'Dirección', jumpDoor: 'Código de la puerta', jumpWifi: 'Wi-Fi', jumpSauna: 'Sauna', jumpHelp: 'Ayuda', jumpLocal: 'Qué hacer cerca', emergency: 'Emergencias' }
+      };
+      const apply = () => {
+        const t = text[document.documentElement.lang.split('-')[0]] || text.en;
+        document.querySelectorAll('[data-ax]').forEach(node => { node.textContent = t[node.dataset.ax]; });
+      };
+      new MutationObserver(apply).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+      apply();
+    })();
   </script>
 </body>
 </html>

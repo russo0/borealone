@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "test": "node --test tests/*.test.mjs",
-    "tours": "node scripts/tours.mjs"
+    "tours": "node scripts/tours.mjs",
+    "casa": "node scripts/casa.mjs"
   }
 }

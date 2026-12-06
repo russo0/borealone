@@ -20,7 +20,7 @@ Stay dates are validated on both client and server against the current date in S
 
 The house form and guest receipt support English, Brazilian Portuguese, Swedish and German. The page's selected language controls the receipt (`locale`), while personal contact remains in English or Portuguese (`language`). Owner emails clearly identify a stay request and remind the host to check all calendars before confirming.
 
-This phase does not import Booking.com availability, block dates, create confirmed reservations, or take payments. Requests can overlap and must be checked manually. Booking.com remains linked as an alternative on the house page. Future iCalendar import/export can add occupancy separately without mixing house dates with tours.
+House availability lives in the `house_blocks` table of the same D1 database. A scheduled trigger (minute 17 of every hour) downloads the Booking.com export link from the secret `BOOKING_ICAL_URL` and replaces the `booking` rows; a failed or non-calendar download keeps the previous rows. Direct bookings are blocked by the operator with `npm run casa` (rows with source `manual`). `GET /api/house-availability` returns the booked nights, stay requests that overlap one get `409 DATE_UNAVAILABLE`, and `GET /api/house-calendar.ics` exports the manual blocks for Booking.com to import. If the database is unavailable, stay requests still go through and the owner email says the dates were not checked. No payments are taken. See [CASA.md](./CASA.md) for the Portuguese operator guide.
 
 Deploy this Worker update **before** pushing the new website files:
 

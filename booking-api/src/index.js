@@ -1,3 +1,5 @@
+import { auroraForecast } from './aurora-forecast.js';
+import { blockedHouseNights, houseCalendarIcs, houseStayBlocked, syncBookingCalendar } from './house-calendar.js';
 import { validateStayRequest, stayOwnerEmail, stayGuestEmail, stayGuestSubject } from './stay-request.js';
 import { blockedTourDates, tourDateBlocked } from './tour-availability.js';
 
@@ -13,6 +15,8 @@ const EXPERIENCES = new Set([
 
 const LOCATIONS = new Set([
   'Överkalix',
+  'Kiruna or another area',
+  // Accepted for a while so that pages cached before the change still work.
   'Kiruna, selected partner date'
 ]);
 
@@ -69,7 +73,7 @@ function validateRequest(payload) {
 
   if (!EXPERIENCES.has(request.experience)) return null;
   if (!isValidDate(request.date)) return null;
-  if (![1, 2, 3].includes(request.guests)) return null;
+  if (![1, 2, 3, 4].includes(request.guests)) return null;
   if (!LOCATIONS.has(request.location)) return null;
   if (request.stay.length < 2 || request.name.length < 2 || request.phone.length < 5) return null;
   if (!isEmail(request.email)) return null;
@@ -191,8 +195,55 @@ async function sendEmail(apiKey, email) {
 }
 
 export default {
+  async scheduled(controller, env, context) {
+    context.waitUntil(syncBookingCalendar(env).then(result => {
+      if (!result.ok) console.error('Booking.com calendar sync skipped:', result.reason);
+    }).catch(() => console.error('Booking.com calendar sync failed')));
+  },
+
   async fetch(request, env) {
     const origin = request.headers.get('Origin');
+    const pathname = new URL(request.url).pathname;
+    if (pathname === '/api/house-calendar.ics') {
+      if (request.method !== 'GET' && request.method !== 'HEAD') return new Response('Method not allowed', { status: 405 });
+      try {
+        return new Response(await houseCalendarIcs(env), {
+          headers: { 'Content-Type': 'text/calendar; charset=utf-8', 'Cache-Control': 'no-store' }
+        });
+      } catch {
+        console.error('Unable to build the house calendar');
+        return new Response('Calendar unavailable', { status: 503 });
+      }
+    }
+    if (pathname === '/api/aurora-forecast') {
+      if (request.method !== 'GET') return new Response('Method not allowed', { status: 405 });
+      const cache = globalThis.caches?.default;
+      const key = new Request('https://borealone.com/api/aurora-forecast');
+      const cached = cache && await cache.match(key);
+      if (cached) return cached;
+      try {
+        const response = new Response(JSON.stringify(await auroraForecast()), {
+          headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=900', 'Access-Control-Allow-Origin': '*' }
+        });
+        if (cache) await cache.put(key, response.clone());
+        return response;
+      } catch {
+        console.error('Unable to build the aurora forecast');
+        return new Response(JSON.stringify({ ok: false }), { status: 503, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
+      }
+    }
+    if (pathname === '/api/house-availability') {
+      if (origin && !ALLOWED_ORIGINS.has(origin)) return new Response('Forbidden', { status: 403 });
+      const responseOrigin = origin || 'https://borealone.com';
+      if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: corsHeaders(responseOrigin) });
+      if (request.method !== 'GET') return json({ ok: false, error: 'Method not allowed' }, 405, responseOrigin);
+      try {
+        return json({ ok: true, blockedNights: await blockedHouseNights(env) }, 200, responseOrigin);
+      } catch {
+        console.error('Unable to read house availability');
+        return json({ ok: false, code: 'AVAILABILITY_UNAVAILABLE' }, 503, responseOrigin);
+      }
+    }
     if (new URL(request.url).pathname === '/api/tour-availability') {
       if (origin && !ALLOWED_ORIGINS.has(origin)) return new Response('Forbidden', { status: 403 });
       const responseOrigin = origin || 'https://borealone.com';
@@ -244,7 +295,18 @@ export default {
       return json({ ok: false, error: 'Invalid booking details' }, 400, origin);
     }
 
-    if (!isStay) {
+    if (isStay) {
+      try {
+        if (await houseStayBlocked(env, booking.checkIn, booking.checkOut)) {
+          return json({ ok: false, code: 'DATE_UNAVAILABLE' }, 409, origin);
+        }
+        booking.availabilityChecked = true;
+      } catch {
+        // The host confirms every stay personally, so a calendar outage does not stop requests.
+        console.error('Unable to check house availability');
+        booking.availabilityChecked = false;
+      }
+    } else {
       try {
         if (await tourDateBlocked(env, booking.date)) {
           return json({ ok: false, code: 'DATE_UNAVAILABLE' }, 409, origin);
