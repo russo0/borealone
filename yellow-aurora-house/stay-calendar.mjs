@@ -8,6 +8,33 @@ let arrival = '';
 let departure = '';
 let selecting = 'arrival';
 let month = new Date(`${today().slice(0, 7)}-01T12:00:00Z`);
+const NIGHTLY_FROM = 1200;
+let booked = new Set();
+let availability = 'loading';
+
+// A night is named by its date. Arrival needs a free night; a departure may fall on a booked
+// night (check-out is in the morning), but every night in between must be free.
+const nightBooked = key => booked.has(key);
+function firstBookedAfter(start) {
+  return [...booked].filter(night => night >= start).sort()[0];
+}
+
+async function loadAvailability() {
+  try {
+    const response = await fetch('/api/house-availability', { cache: 'no-store', signal: AbortSignal.timeout(10000) });
+    const result = await response.json();
+    if (!response.ok || result.ok !== true || !Array.isArray(result.blockedNights)) throw new Error('unavailable');
+    booked = new Set(result.blockedNights.filter(night => /^\d{4}-\d{2}-\d{2}$/.test(night)));
+    availability = 'ready';
+    const limit = arrival ? firstBookedAfter(arrival) : undefined;
+    if (arrival && (nightBooked(arrival) || (departure && limit && limit < departure))) {
+      arrival = ''; departure = ''; selecting = 'arrival';
+    }
+  } catch {
+    availability = 'error';
+  }
+  render();
+}
 
 function render() {
   const content = translations[language] || translations.en;
@@ -43,7 +70,9 @@ function render() {
     const key = addDays(firstKey, day - 1);
     const selected = key === arrival || key === departure;
     const inRange = arrival && departure && key > arrival && key < departure;
-    const disabled = key < today() || (selecting === 'departure' && arrival && key <= arrival);
+    const limit = selecting === 'departure' && arrival ? firstBookedAfter(arrival) : undefined;
+    const isBooked = nightBooked(key);
+    const disabled = key < today() || (selecting === 'departure' && arrival ? key <= arrival || Boolean(limit && key > limit) : isBooked);
     const button = document.createElement('button');
     button.type = 'button';
     button.textContent = day;
@@ -51,7 +80,7 @@ function render() {
     button.setAttribute('aria-label', `${content[selecting]}: ${dateLabel(key, locale, { weekday: 'long' })}`);
     button.setAttribute('aria-pressed', String(selected));
     if (key === today()) button.setAttribute('aria-current', 'date');
-    button.className = `h-10 rounded-lg text-sm border transition ${disabled ? 'border-transparent text-slate-700 cursor-not-allowed' : selected ? 'border-aurora bg-aurora text-gray-950 font-bold' : inRange ? 'border-aurora/20 bg-aurora/15 text-aurora' : key === today() ? 'border-aurora/50 text-aurora hover:bg-white/5' : 'border-transparent text-slate-200 hover:bg-white/5 hover:border-slate-600'}`;
+    button.className = `h-10 rounded-lg text-sm border transition ${isBooked && key >= today() && key !== limit && !selected ? 'line-through decoration-2 ' : ''}${selected ? 'border-aurora bg-aurora text-gray-950 font-bold' : disabled ? 'border-transparent text-slate-700 cursor-not-allowed' : selected ? 'border-aurora bg-aurora text-gray-950 font-bold' : inRange ? 'border-aurora/20 bg-aurora/15 text-aurora' : key === today() ? 'border-aurora/50 text-aurora hover:bg-white/5' : 'border-transparent text-slate-200 hover:bg-white/5 hover:border-slate-600'}`;
     button.addEventListener('click', () => {
       if (selecting === 'arrival') {
         arrival = key;
@@ -68,7 +97,9 @@ function render() {
   }
   const nights = stayNights(arrival, departure);
   const summary = nights ? content.summary.replace('{arrival}', dateLabel(arrival, locale)).replace('{departure}', dateLabel(departure, locale)).replace('{nights}', nights === 1 ? content.oneNight : content.nights.replace('{count}', nights)) : '';
-  element('stay-summary').textContent = summary;
+  const extra = nights ? [content.estimate.replace('{price}', new Intl.NumberFormat(locale).format(nights * NIGHTLY_FROM)), nights < 5 ? content.fiveNights : ''].filter(Boolean).join(' ') : '';
+  element('stay-summary').textContent = [summary, extra].filter(Boolean).join(' · ');
+  element('stay-availability').textContent = availability === 'error' ? content.availabilityError : availability === 'ready' && booked.size ? content.booked : '';
   element('stay-instruction').textContent = nights ? '' : content[selecting === 'arrival' ? 'chooseArrival' : 'chooseDeparture'];
   element('stay-continue').disabled = !validStayDates(arrival, departure) || !element('stay-pets').checkValidity();
 }
@@ -94,3 +125,5 @@ element('stay-continue').addEventListener('click', () => {
 });
 document.addEventListener('boreal:language', event => { language = event.detail; render(); });
 render();
+loadAvailability();
+document.addEventListener('visibilitychange', () => { if (!document.hidden) loadAvailability(); });

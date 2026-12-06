@@ -64,7 +64,8 @@ test('a stay reaches the owner and the guest in German, without Aurora tour text
   assert.match(emails[0].text, /Nights: 3/);
   assert.match(emails[0].text, /Pets: 2/);
   assert.match(emails[0].text, /250 SEK or EUR 25 per pet, per stay/);
-  assert.match(emails[0].text, /No dates have been blocked/);
+  assert.match(emails[0].text, /unconfirmed stay request/);
+  assert.match(emails[0].text, /npm run casa -- bloquear/);
   assert.match(emails[1].subject, /Aufenthaltsanfrage/);
   assert.match(emails[1].text, /Nächte: 3/);
   assert.match(emails[1].text, /noch nicht bestätigt/);

@@ -29,7 +29,10 @@ export function stayOwnerEmail(request, id) {
     `Name: ${request.name}`, `Email: ${request.email}`, `Phone / WhatsApp: ${request.phone}`,
     `Language for personal contact: ${request.language}`, `Receipt language: ${request.locale}`, '',
     `Notes: ${request.notes || 'None'}`, '',
-    'This is an unconfirmed stay request. Check the Booking.com calendar and any direct bookings before quoting or confirming. No dates have been blocked automatically.'
+    request.availabilityChecked
+      ? 'The dates were free in the house calendar (Booking.com sync + your blocks) when the request was sent. Booking.com syncs about once an hour, so check the extranet before confirming.'
+      : 'The house calendar could not be checked for this request. Check the Booking.com calendar and your direct bookings before quoting.',
+    'This is an unconfirmed stay request. After the guest pays, block the dates: npm run casa -- bloquear <arrival> <departure>.'
   ].join('\n');
 }
 

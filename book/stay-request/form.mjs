@@ -95,6 +95,10 @@ form.addEventListener('submit', async event => {
       })
     });
     const result = await response.json().catch(() => null);
+    if (response.status === 409 && result?.code === 'DATE_UNAVAILABLE') {
+      message('form-error', 'dateUnavailable');
+      return;
+    }
     if (!response.ok || !result?.ok) throw new Error('Delivery failed');
     form.reset();
     element('contact-language').value = language === 'pt' ? 'Português' : 'English';
