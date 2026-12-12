@@ -2,7 +2,8 @@
 // real-time solar wind (Bz, speed) + tonight's clouds + the live sky camera on Alex's roof.
 // Hides itself when the forecast is unavailable.
 const ALLSKY = 'https://allsky.ivebeentolapland.space/allsky/images/latest.jpg';
-const LIVE = 'https://www.youtube.com/watch?v=E6U2YtS_dJY';
+// Stable link: always opens the channel's current live stream, even when YouTube assigns a new video ID.
+const LIVE = 'https://www.youtube.com/@ivebeentolapland/live';
 const locales = { en: 'en-GB', sv: 'sv-SE', pt: 'pt-BR', de: 'de-DE' };
 
 const t = {
