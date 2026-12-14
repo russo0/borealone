@@ -72,6 +72,12 @@
           </p>
         </section>
 
+        <!-- GARAGE REMOTE -->
+        <section id="remote" class="rounded-xl border-2 border-red-400/70 bg-red-500/15 px-4 py-3 shadow-lg shadow-red-950/30">
+          <h2 class="text-sm font-bold text-red-100 flex items-center gap-2"><span aria-hidden="true">⚠️</span><span id="remoteTitle">Garage remote: on its hook before you drive away</span></h2>
+          <p id="remoteText" class="text-xs text-red-50 mt-1">Hang the remote on its hook between the entrance door and the window. Check your car, pockets and luggage. A lost or unreturned remote costs <strong>2,000 SEK (€200)</strong> to replace and program a new one.</p>
+        </section>
+
         <!-- CHECKLIST -->
         <section class="bg-slate-900/80 border border-slate-800 rounded-xl px-4 py-3">
           <h2 id="checklistTitle" class="text-sm font-semibold text-slate-100 flex items-center gap-2">
@@ -96,9 +102,8 @@
             If you used any of the following items, please return them before leaving:
           </p>
           <ul id="keysItems" class="mt-2 text-xs text-slate-300 space-y-1">
-            <li>• Garage remote: hang it back on the hook between the entrance door and the window.</li>
-            <li>• ⚠️ CRITICAL: Lost or unreturned remotes will incur a replacement fee of 1000,00 SEK ⚠️</li>
-            <li>• Any physical keys, if provided, should be left on the kitchen counter.</li>
+            <li>• Garage remote: back on its hook between the entrance door and the window (see the box above).</li>
+            <li>• Any physical keys, if provided: leave them on the kitchen counter.</li>
           </ul>
         </section>
 
@@ -109,7 +114,7 @@
           </h2>
           <ul id="garageItems" class="mt-2 text-xs text-slate-300 space-y-1">
             <li>• Make sure the garage door is fully closed.</li>
-            <li>• Return the remote to its hook. ⚠️ CRITICAL: Lost or unreturned remotes will incur a replacement fee of 1000,00 SEK ⚠️</li>            
+            <li>• Hang the remote back on its hook.</li>
             <li>• Check that no personal items are left inside.</li>
           </ul>
         </section>
@@ -151,6 +156,9 @@
           <p id="reviewText" class="text-xs text-slate-300 mt-1">
             If you enjoyed your stay, a quick review helps us a lot and improves the experience for future guests.
           </p>
+          <div class="mt-3 flex flex-wrap gap-2">
+            <a href="https://wa.me/46760076973" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-[#25D366]/60 bg-[#25D366]/10 px-3 py-2 text-xs font-bold text-white">💬 WhatsApp +46 76 007 69 73</a>
+          </div>
           <p id="contactText" class="text-xs text-slate-300 mt-2">
             If anything is unclear or you need assistance, feel free to contact us through your reservation platform or your preferred messaging channel.
           </p>
@@ -172,11 +180,13 @@
         intro: "Hello! We hope you enjoyed your stay at Yellow Aurora House. Here is a clear checkout guide to help you leave with peace of mind.",
         checkoutTitle: "Checkout time",
         checkoutText: "Checkout is by 11:00 AM. If you need a different time, please contact us in advance. We will do our best depending on cleaning schedules.",
+        remoteTitle: "Garage remote: on its hook before you drive away",
+        remoteText: "Hang the remote on its hook between the entrance door and the window. Check your car, pockets and luggage. A lost or unreturned remote costs <strong>2,000 SEK (€200)</strong> to replace and program a new one.",
         checklistTitle: "Before you leave, quick checklist",
         checklistItems: [
           "Turn off all lights.",
           "Close all windows.",
-          "Place used towels in the Laundryroom.",
+          "Place used towels in the laundry room.",
           "Make sure the sauna is switched off after use.",
           "Leave beds unmade, our cleaning team will take care of them.",
           "Check you haven’t forgotten chargers, clothes or personal items.",
@@ -192,20 +202,11 @@
         ],
         keysTitle: "Keys and access devices",
         keysText: "If you used any of the following items, please return them before leaving:",
-        keysItems: [
-          "Garage remote: hang it back on the hook between the entrance door and the window.",
-          "⚠️ CRITICAL: Lost or unreturned remotes will incur a replacement fee of 1000,00 SEK ⚠️",
-          "Any physical keys, if provided, should be left on the kitchen counter."
-        ],
+        keysItems: ["Garage remote: back on its hook between the entrance door and the window (see the box above).", "Any physical keys, if provided: leave them on the kitchen counter."],
         garageTitle: "If you used the garage",
-        garageItems: [
-          "Make sure the garage door is fully closed.",
-          "Return the remote to its hook.",
-          "⚠️ CRITICAL: Lost or unreturned remotes will incur a replacement fee of 1000,00 SEK ⚠️",
-          "Check that no personal items are left inside."
-        ],
+        garageItems: ["Make sure the garage door is fully closed.", "Hang the remote back on its hook.", "Check that no personal items are left inside."],
         internetTitle: "TV & streaming",
-        internetText: "- Did you log in to Netflix or another streaming service during your stay? .",
+        internetText: "Did you log in to Netflix or another streaming service during your stay?",
         internetsteps: [
           "Please remember to sign out of your personal account before leaving. 📺😊",
           ],
@@ -220,6 +221,8 @@
         intro: "Hallo! Wir hoffen, Sie hatten einen schönen Aufenthalt in der Yellow Aurora House. Hier finden Sie eine klare Check-out-Anleitung für eine entspannte Abreise.",
         checkoutTitle: "Check-out-Zeit",
         checkoutText: "Der Check-out ist bis 11:00 Uhr. Wenn Sie eine andere Zeit benötigen, kontaktieren Sie uns bitte im Voraus. Wir tun unser Bestes, abhängig vom Reinigungsplan.",
+        remoteTitle: "Garagenfernbedienung: vor der Abfahrt an den Haken",
+        remoteText: "Hängen Sie die Fernbedienung an ihren Haken zwischen Eingangstür und Fenster. Prüfen Sie Auto, Taschen und Gepäck. Eine verlorene oder nicht zurückgegebene Fernbedienung kostet <strong>2.000 SEK (200 €)</strong> für Ersatz und Programmierung einer neuen.",
         checklistTitle: "Bevor Sie gehen, kurze Checkliste",
         checklistItems: [
           "Schalten Sie alle Lichter aus.",
@@ -240,18 +243,9 @@
         ],
         keysTitle: "Schlüssel und Zugangsmittel",
         keysText: "Wenn Sie einen der folgenden Gegenstände benutzt haben, geben Sie ihn bitte vor Ihrer Abreise zurück:",
-        keysItems: [
-          "Garagenfernbedienung: Hängen Sie sie wieder an den Haken zwischen Eingangstür und Fenster.",
-          "⚠️ WICHTIG: Bei Verlust oder nicht erfolgter Rückgabe der Fernbedienung fällt eine Ersatzgebühr von 1000,00 SEK an. ⚠️",
-          "Eventuelle physische Schlüssel legen Sie bitte auf die Küchentheke."
-        ],
+        keysItems: ["Garagenfernbedienung: zurück an den Haken zwischen Eingangstür und Fenster (siehe Hinweis oben).", "Physische Schlüssel, falls vorhanden: bitte auf der Küchenarbeitsplatte lassen."],
         garageTitle: "Wenn Sie die Garage benutzt haben",
-        garageItems: [
-          "Stellen Sie sicher, dass das Garagentor vollständig geschlossen ist.",
-          "Hängen Sie die Fernbedienung wieder an den Haken.",
-          "⚠️ WICHTIG: Bei Verlust oder nicht erfolgter Rückgabe der Fernbedienung fällt eine Ersatzgebühr von 1000,00 SEK an. ⚠️",
-          "Prüfen Sie, dass keine persönlichen Gegenstände in der Garage zurückbleiben."
-        ],
+        garageItems: ["Stellen Sie sicher, dass das Garagentor vollständig geschlossen ist.", "Hängen Sie die Fernbedienung zurück an ihren Haken.", "Prüfen Sie, dass keine persönlichen Gegenstände in der Garage bleiben."],
         internetTitle: "TV und Streaming",
         internetText: "Haben Sie sich während Ihres Aufenthalts bei Netflix oder einem anderen Streamingdienst angemeldet?",
         internetsteps: [
@@ -268,6 +262,8 @@
         intro: "Olá! Esperamos que você tenha aproveitado sua estadia na Yellow Aurora House. Aqui está um guia de checkout claro para você sair com tranquilidade.",
         checkoutTitle: "Horário de checkout",
         checkoutText: "O checkout é até 11:00. Se precisar de um horário diferente, por favor nos avise com antecedência. Faremos o possível, dependendo da agenda da equipe de limpeza.",
+        remoteTitle: "Controle da garagem: no gancho antes de ir embora",
+        remoteText: "Pendure o controle no gancho entre a porta de entrada e a janela. Confira o carro, os bolsos e a bagagem. A perda ou não devolução do controle custa <strong>2.000 SEK (€200)</strong> para comprar e programar um novo.",
         checklistTitle: "Antes de sair, checklist rápido",
         checklistItems: [
           "Apague todas as luzes.",
@@ -288,20 +284,11 @@
         ],
         keysTitle: "Chaves e dispositivos de acesso",
         keysText: "Se você utilizou algum dos itens abaixo, por favor devolva antes de sair:",
-        keysItems: [
-          "Controle remoto da garagem: pendure novamente no gancho entre a porta de entrada e a janela.",
-          "⚠️ ATENÇÃO: A perda ou não devolução do controle gerará uma taxa de reposição de 1000,00 SEK ⚠️",
-          "Quaisquer chaves físicas, se fornecidas, devem ser deixadas sobre a bancada da cozinha."
-        ],
+        keysItems: ["Controle da garagem: de volta no gancho entre a porta de entrada e a janela (veja o aviso acima).", "Chaves físicas, se houver: deixe-as na bancada da cozinha."],
         garageTitle: "Se você usou a garagem",
-        garageItems: [
-          "Verifique se a porta da garagem está totalmente fechada.",
-          "Devolva o controle remoto ao gancho.",
-          "⚠️ ATENÇÃO: A perda ou não devolução do controle gerará uma taxa de reposição de 1000,00 SEK ⚠️",
-          "Confira se nenhum item pessoal ficou dentro da garagem."
-        ],
+        garageItems: ["Verifique se o portão da garagem está totalmente fechado.", "Pendure o controle de volta no gancho.", "Confira se não ficou nenhum objeto pessoal na garagem."],
         internetTitle: "TV & streaming",
-        internetText: "- Você fez login na Netflix ou em outro serviço de streaming durante a sua estadia?",
+        internetText: "Você fez login na Netflix ou em outro serviço de streaming durante a sua estadia?",
         internetsteps: [
           "Por favor, lembre-se de sair da sua conta pessoal antes de ir embora. 📺😊",
         ],
@@ -317,6 +304,8 @@
         intro: "Hej! Vi hoppas att du har haft en fin vistelse på Yellow Aurora House. Här är en tydlig guide för utcheckning så att du kan resa vidare i lugn och ro.",
         checkoutTitle: "Tid för utcheckning",
         checkoutText: "Utcheckning är senast klockan 11:00. Om du behöver en annan tid, kontakta oss i förväg. Vi gör vårt bästa beroende på städningens schema.",
+        remoteTitle: "Garageöppnaren: på kroken innan du åker",
+        remoteText: "Häng garageöppnaren på kroken mellan entrédörren och fönstret. Kontrollera bilen, fickorna och bagaget. En borttappad eller ej återlämnad garageöppnare kostar <strong>2 000 SEK (200 €)</strong> för att köpa och programmera en ny.",
         checklistTitle: "Innan du går, snabb checklista",
         checklistItems: [
           "Släck alla lampor.",
@@ -336,20 +325,11 @@
         ],
         keysTitle: "Nycklar och åtkomst",
         keysText: "Om du har använt något av följande, vänligen lämna tillbaka innan du går:",
-        keysItems: [
-          "Garagekontroll: häng tillbaka den på kroken mellan ytterdörren och fönstret.",
-          "⚠️ OBS: Om den försvinner eller inte återlämnas tillkommer en ersättningsavgift på 1000,00 SEK ⚠️",
-          "Eventuella fysiska nycklar, om du fått sådana, lämnar du på köksbänken."
-        ],
+        keysItems: ["Garageöppnaren: tillbaka på kroken mellan entrédörren och fönstret (se rutan ovan).", "Eventuella fysiska nycklar: lämna dem på köksbänken."],
         garageTitle: "Om du har använt garaget",
-        garageItems: [
-          "Kontrollera att garagedörren är helt stängd.",
-          "Lägg tillbaka fjärrkontrollen på kroken.",
-          "⚠️ OBS: Om den försvinner eller inte återlämnas tillkommer en ersättningsavgift på 1000,00 SEK ⚠️",
-          "Se till att inga personliga saker finns kvar i garaget."
-        ],
+        garageItems: ["Kontrollera att garageporten är helt stängd.", "Häng tillbaka garageöppnaren på kroken.", "Kontrollera att inga personliga saker är kvar i garaget."],
         internetTitle: "TV & streaming",
-        internetText: "- Loggade du in på Netflix eller någon annan streamingtjänst under din vistelse?",
+        internetText: "Loggade du in på Netflix eller någon annan streamingtjänst under din vistelse?",
         internetsteps: [
           "Kom ihåg att logga ut från ditt personliga konto innan du åker. 📺😊",
         ],
@@ -365,6 +345,8 @@
         intro: "Hola, esperamos que hayas disfrutado tu estancia en Yellow Aurora House. Aquí tienes una guía de checkout clara para que puedas marcharte con tranquilidad.",
         checkoutTitle: "Hora de checkout",
         checkoutText: "El checkout es hasta las 11:00. Si necesitas otro horario, por favor contáctanos con antelación. Haremos lo posible según el horario del equipo de limpieza.",
+        remoteTitle: "Mando del garaje: en su gancho antes de irte",
+        remoteText: "Cuelga el mando en el gancho entre la puerta de entrada y la ventana. Revisa el coche, los bolsillos y el equipaje. Un mando perdido o no devuelto cuesta <strong>2.000 SEK (200 €)</strong> para comprar y programar uno nuevo.",
         checklistTitle: "Antes de salir, lista rápida",
         checklistItems: [
           "Apaga todas las luces.",
@@ -384,20 +366,11 @@
         ],
         keysTitle: "Llaves y dispositivos de acceso",
         keysText: "Si has utilizado alguno de los siguientes elementos, por favor devuélvelos antes de irte:",
-        keysItems: [
-          "Mando del garaje: cuélgalo de nuevo en el gancho entre la puerta de entrada y la ventana.",
-          "⚠️ ATENCIÓN: En caso de pérdida o no devolución, se cobrará una tarifa de reemplazo de 1000,00 SEK ⚠️",
-          "Cualquier llave física, si se te ha entregado, déjala sobre la encimera de la cocina."
-        ],
+        keysItems: ["Mando del garaje: de vuelta en su gancho entre la puerta de entrada y la ventana (ver el aviso de arriba).", "Llaves físicas, si las hay: déjalas en la encimera de la cocina."],
         garageTitle: "Si has utilizado el garaje",
-        garageItems: [
-          "Comprueba que la puerta del garaje esté completamente cerrada.",
-          "Devuelve el mando al gancho.",
-          "⚠️ ATENCIÓN: En caso de pérdida o no devolución, se cobrará una tarifa de reemplazo de 1000,00 SEK ⚠️",
-          "Asegúrate de no dejar objetos personales dentro del garaje."
-        ],
+        garageItems: ["Asegúrate de que la puerta del garaje esté completamente cerrada.", "Cuelga el mando de nuevo en su gancho.", "Comprueba que no quede ningún objeto personal en el garaje."],
         internetTitle: "TV y streaming",
-        internetText: "- ¿Iniciaste sesión en Netflix u otro servicio de streaming durante tu estancia?",
+        internetText: "¿Iniciaste sesión en Netflix u otro servicio de streaming durante tu estancia?",
         internetsteps: [
           "Por favor, recuerda cerrar tu cuenta personal antes de irte. 📺😊",
         ],
@@ -418,6 +391,9 @@
 
       document.getElementById("checkoutTitle").textContent = t.checkoutTitle;
       document.getElementById("checkoutText").textContent = t.checkoutText;
+
+      document.getElementById("remoteTitle").textContent = t.remoteTitle;
+      document.getElementById("remoteText").innerHTML = t.remoteText;
 
       document.getElementById("checklistTitle").textContent = t.checklistTitle;
       const checklistEl = document.getElementById("checklistItems");
