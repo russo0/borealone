@@ -5,7 +5,7 @@
   <title>Arrival: The Yellow Aurora House</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex,follow" />
-  <link rel="stylesheet" href="/assets/site.css?v=20261214">
+  <link rel="stylesheet" href="/assets/site.css?v=20261215">
 </head>
 
 <body class="bg-slate-950 text-slate-100 min-h-screen flex items-center justify-center">
@@ -147,6 +147,14 @@
           <div id="saunaText" class="text-xs text-slate-700 mt-1"></div>
         </section>
 
+        <!-- TRASH & RECYCLING -->
+        <section id="trash" class="scroll-mt-4 bg-emerald-100 border border-emerald-300 rounded-xl px-4 py-3 shadow-lg shadow-emerald-950/20">
+          <h2 class="text-sm font-semibold text-emerald-950 flex items-center gap-2">
+            <span aria-hidden="true">♻️</span><span id="trashTitle">Trash & recycling</span>
+          </h2>
+          <div id="trashText" class="text-xs text-slate-700 mt-1"></div>
+        </section>
+
         <!-- CARD 4: LOCK KNOB -->
         <section class="bg-slate-900/80 border border-slate-800 rounded-xl shadow-xl overflow-hidden">
           <img src="lock-knob.jpg" class="w-full h-56 object-cover">
@@ -194,7 +202,7 @@
         checkinTitle: "Check-in time",
         checkinText: "Check-in is available from <strong>16:00</strong>. If you need an earlier arrival, please contact us.",
         rulesTitle: "House rules at a glance",
-        rulesItems: ["🕒 Check-in from 16:00 · check-out by 11:00.", "🚗 Park only in front of the entrance door or in the garage, never on the lawn.", "🔑 The garage remote stays in the house. Lost or not returned: <strong>1,000 SEK (€100)</strong>.", "🐾 Pets are welcome: tell us before you arrive. 250 SEK (€25) per pet, per stay.", "🔥 Keep the sauna door closed: steam can set off the smoke alarm.", "🔒 Lock the door every time you go out: press ◀ on the keypad."],
+        rulesItems: ["🕒 Check-in from 16:00 · check-out by 11:00.", "🚗 Park only in front of the entrance door or in the garage, never on the lawn.", "🔑 The garage remote stays in the house. Lost or not returned: <strong>1,000 SEK (€100)</strong>.", "🐾 Pets are welcome: tell us before you arrive. 250 SEK (€25) per pet, per stay.", "🔥 Keep the sauna door closed: steam can set off the smoke alarm.", "🔒 Lock the door every time you go out: press ◀ on the keypad.", "🗑️ Sort your waste (guide on the kitchen wall). Use the outdoor bins only when the kitchen bins are full."],
         photo1Title: "Finding the house",
         photo1Text: `
           <p>Drive on the main road <strong>E10</strong>.</p>
@@ -236,6 +244,8 @@
         wifiText: "Scan the Wi-Fi QR code with your phone camera. It is on the door of the coat cabinet directly opposite the entrance door, the first thing you see when you enter.",
         saunaTitle: "Sauna",
         saunaText: "Please keep the sauna/laundry room door closed while using the sauna and shower. Steam entering the rest of the house may trigger the smoke alarm.",
+        trashTitle: "Trash & recycling",
+        trashText: "<p>A sorting guide hangs on the kitchen wall. The short version:</p><ul class='mt-1 space-y-1'><li>🍎 <strong>Food waste</strong> → the bin on the counter, always in the green bags.</li><li>🗑️ <strong>Regular waste</strong> → the black bucket under the sink.</li><li>📦 <strong>Paper & plastic</strong> → the two bins inside the cabinet doors under the sink.</li><li>🥫 <strong>Cans & PET bottles (pant)</strong> → leave them on the floor under the sink, never in a bin.</li><li>🚻 <strong>Hygiene items</strong> → the bathroom bins.</li></ul><p class='mt-2'>Only when a kitchen bin is full, empty it into the outdoor bins next to the entrance: 🟤 <strong>brown</strong> = food waste only, 🟢 <strong>green</strong> = everything else.</p>",
         unlockTitle: "Locking or unlocking from inside",
         unlockText: `
           <p>When you are inside, press the center of the round knob above the door handle.</p>
@@ -261,7 +271,7 @@
         checkinTitle: "Check-in-Zeit",
         checkinText: "Der Check-in ist ab <strong>16:00 Uhr</strong> möglich. Wenn Sie früher anreisen möchten, kontaktieren Sie uns bitte.",
         rulesTitle: "Hausregeln auf einen Blick",
-        rulesItems: ["🕒 Check-in ab 16:00 · Check-out bis 11:00.", "🚗 Parken Sie nur vor der Eingangstür oder in der Garage, niemals auf dem Rasen.", "🔑 Die Garagenfernbedienung bleibt im Haus. Bei Verlust oder Nichtrückgabe: <strong>1.000 SEK (100 €)</strong>.", "🐾 Haustiere sind willkommen: bitte vor der Anreise Bescheid geben. 250 SEK (25 €) pro Haustier und Aufenthalt.", "🔥 Halten Sie die Saunatür geschlossen: Dampf kann den Rauchmelder auslösen.", "🔒 Schließen Sie die Tür jedes Mal ab, wenn Sie hinausgehen: ◀ auf dem Tastenfeld drücken."],
+        rulesItems: ["🕒 Check-in ab 16:00 · Check-out bis 11:00.", "🚗 Parken Sie nur vor der Eingangstür oder in der Garage, niemals auf dem Rasen.", "🔑 Die Garagenfernbedienung bleibt im Haus. Bei Verlust oder Nichtrückgabe: <strong>1.000 SEK (100 €)</strong>.", "🐾 Haustiere sind willkommen: bitte vor der Anreise Bescheid geben. 250 SEK (25 €) pro Haustier und Aufenthalt.", "🔥 Halten Sie die Saunatür geschlossen: Dampf kann den Rauchmelder auslösen.", "🔒 Schließen Sie die Tür jedes Mal ab, wenn Sie hinausgehen: ◀ auf dem Tastenfeld drücken.", "🗑️ Trennen Sie Ihren Müll (Anleitung an der Küchenwand). Die Tonnen draußen nur nutzen, wenn die Küchenbehälter voll sind."],
         photo1Title: "Das Haus finden",
         photo1Text: `
           <p>Fahren Sie auf der Hauptstraße <strong>E10</strong>.</p>
@@ -303,6 +313,8 @@
         wifiText: "Scannen Sie den WLAN-QR-Code mit der Kamera Ihres Telefons. Er befindet sich auf der Tür des Garderobenschranks direkt gegenüber der Eingangstür, das Erste, was Sie beim Betreten sehen.",
         saunaTitle: "Sauna",
         saunaText: "Bitte halten Sie die Tür zum Sauna-/Waschraum geschlossen, während Sie die Sauna oder Dusche benutzen. Dampf, der in den Rest des Hauses gelangt, kann den Rauchmelder auslösen.",
+        trashTitle: "Müll & Recycling",
+        trashText: "<p>Eine Sortieranleitung hängt an der Küchenwand. Kurz gesagt:</p><ul class='mt-1 space-y-1'><li>🍎 <strong>Essensreste</strong> → der Behälter auf der Arbeitsplatte, immer in den grünen Beuteln.</li><li>🗑️ <strong>Restmüll</strong> → der schwarze Eimer unter der Spüle.</li><li>📦 <strong>Papier & Plastik</strong> → die zwei Behälter innen an den Schranktüren unter der Spüle.</li><li>🥫 <strong>Dosen & PET-Flaschen (Pfand)</strong> → bitte auf den Boden unter der Spüle stellen, nie in einen Mülleimer.</li><li>🚻 <strong>Hygieneartikel</strong> → die Mülleimer im Badezimmer.</li></ul><p class='mt-2'>Nur wenn ein Küchenbehälter voll ist, leeren Sie ihn in die Tonnen draußen neben dem Eingang: 🟤 <strong>braun</strong> = nur Essensreste, 🟢 <strong>grün</strong> = alles andere.</p>",
         unlockTitle: "Von innen ver- oder entriegeln",
         unlockText: `
           <p>Drücken Sie im Haus auf die Mitte des runden Knaufs über dem Türgriff.</p>
@@ -328,7 +340,7 @@
         checkinTitle: "Horário de check-in",
         checkinText: "O check-in está disponível a partir das <strong>16:00</strong>. Se precisar chegar mais cedo, entre em contato.",
         rulesTitle: "Regras da casa, resumidas",
-        rulesItems: ["🕒 Check-in a partir das 16:00 · check-out até 11:00.", "🚗 Estacione só em frente à porta de entrada ou na garagem, nunca no gramado.", "🔑 O controle da garagem fica na casa. Perda ou não devolução: <strong>1.000 SEK (€100)</strong>.", "🐾 Animais são bem-vindos: avise antes de chegar. 250 SEK (€25) por animal, por estadia.", "🔥 Mantenha a porta da sauna fechada: o vapor pode disparar o alarme de fumaça.", "🔒 Tranque a porta sempre que sair: aperte ◀ no keypad."],
+        rulesItems: ["🕒 Check-in a partir das 16:00 · check-out até 11:00.", "🚗 Estacione só em frente à porta de entrada ou na garagem, nunca no gramado.", "🔑 O controle da garagem fica na casa. Perda ou não devolução: <strong>1.000 SEK (€100)</strong>.", "🐾 Animais são bem-vindos: avise antes de chegar. 250 SEK (€25) por animal, por estadia.", "🔥 Mantenha a porta da sauna fechada: o vapor pode disparar o alarme de fumaça.", "🔒 Tranque a porta sempre que sair: aperte ◀ no keypad.", "🗑️ Separe o lixo (guia na parede da cozinha). Use os latões de fora só quando as lixeiras da cozinha encherem."],
         photo1Title: "Encontrando a casa",
         photo1Text: `
           <p>Dirija pela estrada principal <strong>E10</strong>.</p>
@@ -370,6 +382,8 @@
         wifiText: "Escaneie o QR code do Wi-Fi com a câmera do celular. Ele fica na porta do armário de casacos, exatamente em frente à porta de entrada, sendo a primeira coisa que você vê ao entrar.",
         saunaTitle: "Sauna",
         saunaText: "Mantenha a porta da sauna/lavanderia fechada enquanto usar a sauna ou o chuveiro. O vapor que entrar no restante da casa pode acionar o alarme de fumaça.",
+        trashTitle: "Lixo e reciclagem",
+        trashText: "<p>Há um guia de separação na parede da cozinha. Resumindo:</p><ul class='mt-1 space-y-1'><li>🍎 <strong>Restos de comida</strong> → a lixeira em cima da bancada, sempre nos sacos verdes.</li><li>🗑️ <strong>Lixo comum</strong> → o balde preto embaixo da pia.</li><li>📦 <strong>Papel e plástico</strong> → as duas lixeiras presas por dentro das portas embaixo da pia.</li><li>🥫 <strong>Latas e garrafas PET (pant)</strong> → deixe no chão embaixo da pia, nunca no lixo.</li><li>🚻 <strong>Itens de higiene</strong> → as lixeiras do banheiro.</li></ul><p class='mt-2'>Só quando uma lixeira da cozinha encher, esvazie nos latões do lado de fora, ao lado da entrada: 🟤 <strong>marrom</strong> = só restos de comida, 🟢 <strong>verde</strong> = todo o resto.</p>",
         unlockTitle: "Trancar ou destrancar por dentro",
         unlockText: `
           <p>Pressione o centro do botão redondo acima da maçaneta.</p>
@@ -395,7 +409,7 @@
         checkinTitle: "Incheckningstid",
         checkinText: "Incheckning är tillgänglig från <strong>16:00</strong>. Kontakta oss om du behöver komma tidigare.",
         rulesTitle: "Husregler i korthet",
-        rulesItems: ["🕒 Incheckning från 16:00 · utcheckning senast 11:00.", "🚗 Parkera bara framför entrédörren eller i garaget, aldrig på gräsmattan.", "🔑 Garageöppnaren stannar i huset. Borttappad eller ej återlämnad: <strong>1 000 SEK (100 €)</strong>.", "🐾 Husdjur är välkomna: meddela oss före ankomst. 250 SEK (25 €) per husdjur och vistelse.", "🔥 Håll bastudörren stängd: ånga kan utlösa brandvarnaren.", "🔒 Lås dörren varje gång du går ut: tryck på ◀ på knappsatsen."],
+        rulesItems: ["🕒 Incheckning från 16:00 · utcheckning senast 11:00.", "🚗 Parkera bara framför entrédörren eller i garaget, aldrig på gräsmattan.", "🔑 Garageöppnaren stannar i huset. Borttappad eller ej återlämnad: <strong>1 000 SEK (100 €)</strong>.", "🐾 Husdjur är välkomna: meddela oss före ankomst. 250 SEK (25 €) per husdjur och vistelse.", "🔥 Håll bastudörren stängd: ånga kan utlösa brandvarnaren.", "🔒 Lås dörren varje gång du går ut: tryck på ◀ på knappsatsen.", "🗑️ Sortera soporna (guide på köksväggen). Använd soptunnorna ute bara när kärlen i köket är fulla."],
         photo1Title: "Hitta huset",
         photo1Text: `
           <p>Kör på huvudvägen <strong>E10</strong>.</p>
@@ -438,6 +452,8 @@
         wifiText: "Skanna Wi-Fi-koden med kameran på din telefon. Den sitter på dörren till garderobsskåpet direkt mitt emot entrédörren, det första du ser när du kommer in.",
         saunaTitle: "Bastu",
         saunaText: "Håll dörren till bastu/tvättstuga stängd när du använder bastun eller duschen. Ånga som sprids till resten av huset kan utlösa brandvarnaren.",
+        trashTitle: "Sopor & återvinning",
+        trashText: "<p>En sorteringsguide sitter på köksväggen. Kort sagt:</p><ul class='mt-1 space-y-1'><li>🍎 <strong>Matavfall</strong> → kärlet på bänken, alltid i de gröna påsarna.</li><li>🗑️ <strong>Restavfall</strong> → den svarta hinken under diskbänken.</li><li>📦 <strong>Papper & plast</strong> → de två kärlen på insidan av skåpdörrarna under diskbänken.</li><li>🥫 <strong>Burkar & PET-flaskor (pant)</strong> → ställ dem på golvet under diskbänken, aldrig i ett sopkärl.</li><li>🚻 <strong>Hygienartiklar</strong> → papperskorgarna i badrummet.</li></ul><p class='mt-2'>Först när ett kärl i köket är fullt, töm det i soptunnorna utomhus bredvid entrén: 🟤 <strong>brun</strong> = endast matavfall, 🟢 <strong>grön</strong> = allt annat.</p>",
         unlockTitle: "Låsa eller låsa upp inifrån",
         unlockText: `
           <p>Tryck på mitten av den runda knoppen ovanför handtaget.</p>
@@ -463,7 +479,7 @@
         checkinTitle: "Hora de check-in",
         checkinText: "El check-in está disponible desde las <strong>16:00</strong>. Si necesitas llegar antes, contáctanos.",
         rulesTitle: "Normas de la casa, en resumen",
-        rulesItems: ["🕒 Check-in desde las 16:00 · check-out hasta las 11:00.", "🚗 Aparca solo delante de la puerta de entrada o en el garaje, nunca en el césped.", "🔑 El mando del garaje se queda en la casa. Si se pierde o no se devuelve: <strong>1.000 SEK (100 €)</strong>.", "🐾 Las mascotas son bienvenidas: avísanos antes de llegar. 250 SEK (25 €) por mascota y estancia.", "🔥 Mantén cerrada la puerta de la sauna: el vapor puede activar la alarma de humo.", "🔒 Cierra la puerta con llave cada vez que salgas: pulsa ◀ en el teclado."],
+        rulesItems: ["🕒 Check-in desde las 16:00 · check-out hasta las 11:00.", "🚗 Aparca solo delante de la puerta de entrada o en el garaje, nunca en el césped.", "🔑 El mando del garaje se queda en la casa. Si se pierde o no se devuelve: <strong>1.000 SEK (100 €)</strong>.", "🐾 Las mascotas son bienvenidas: avísanos antes de llegar. 250 SEK (25 €) por mascota y estancia.", "🔥 Mantén cerrada la puerta de la sauna: el vapor puede activar la alarma de humo.", "🔒 Cierra la puerta con llave cada vez que salgas: pulsa ◀ en el teclado.", "🗑️ Separa la basura (guía en la pared de la cocina). Usa los contenedores de fuera solo cuando los cubos de la cocina estén llenos."],
         photo1Title: "Encontrando la casa",
         photo1Text: `
           <p>Conduce por la carretera principal <strong>E10</strong>.</p>
@@ -505,6 +521,8 @@
         wifiText: "Escanea el código QR del Wi-Fi con la cámara de tu teléfono. Está en la puerta del armario para abrigos, justo frente a la puerta de entrada, lo primero que verás al entrar.",
         saunaTitle: "Sauna",
         saunaText: "Mantén cerrada la puerta de la sauna/lavandería mientras uses la sauna o la ducha. El vapor que llegue al resto de la casa puede activar la alarma de humo.",
+        trashTitle: "Basura y reciclaje",
+        trashText: "<p>Hay una guía de separación en la pared de la cocina. En resumen:</p><ul class='mt-1 space-y-1'><li>🍎 <strong>Restos de comida</strong> → el cubo sobre la encimera, siempre en las bolsas verdes.</li><li>🗑️ <strong>Basura general</strong> → el cubo negro bajo el fregadero.</li><li>📦 <strong>Papel y plástico</strong> → los dos cubos dentro de las puertas del armario bajo el fregadero.</li><li>🥫 <strong>Latas y botellas PET (pant)</strong> → déjalas en el suelo bajo el fregadero, nunca en la basura.</li><li>🚻 <strong>Artículos de higiene</strong> → las papeleras del baño.</li></ul><p class='mt-2'>Solo cuando un cubo de la cocina esté lleno, vacíalo en los contenedores de fuera, junto a la entrada: 🟤 <strong>marrón</strong> = solo restos de comida, 🟢 <strong>verde</strong> = todo lo demás.</p>",
         unlockTitle: "Cerrar o abrir desde dentro",
         unlockText: `
           <p>Presiona el centro del botón redondo sobre la manija.</p>
@@ -554,6 +572,8 @@
 
       document.getElementById("saunaTitle").textContent = t.saunaTitle;
       document.getElementById("saunaText").textContent = t.saunaText;
+      document.getElementById("trashTitle").textContent = t.trashTitle;
+      document.getElementById("trashText").innerHTML = t.trashText;
 
       document.getElementById("unlockTitle").textContent = t.unlockTitle;
       document.getElementById("unlockText").innerHTML = t.unlockText;
