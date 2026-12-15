@@ -5,7 +5,7 @@
   <title>Checkout: The Yellow Aurora House</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex,follow" />
-  <link rel="stylesheet" href="/assets/site.css?v=20261214">
+  <link rel="stylesheet" href="/assets/site.css?v=20261215">
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex items-center justify-center">
   <div class="max-w-3xl w-full mx-4 my-10">
@@ -78,6 +78,12 @@
           <p id="remoteText" class="text-xs text-red-50 mt-1">Hang the remote on its hook between the entrance door and the window. Check your car, pockets and luggage. A lost or unreturned remote costs <strong>1,000 SEK (€100)</strong> to replace and program a new one.</p>
         </section>
 
+        <!-- INTERIOR DOORS -->
+        <section id="doors" class="rounded-xl border-2 border-amber-300 bg-amber-100 px-4 py-3 shadow-lg shadow-amber-950/20">
+          <h2 class="text-sm font-bold text-amber-950 flex items-center gap-2"><span aria-hidden="true">🚪</span><span id="doorsTitle">Leave all interior doors open</span></h2>
+          <p id="doorsText" class="text-xs text-slate-800 mt-1">The heat pump warms the whole house through open doors. Behind closed doors the rooms get cold and damp, so please leave every interior door open when you go.</p>
+        </section>
+
         <!-- CHECKLIST -->
         <section class="bg-slate-900/80 border border-slate-800 rounded-xl px-4 py-3">
           <h2 id="checklistTitle" class="text-sm font-semibold text-slate-100 flex items-center gap-2">
@@ -86,10 +92,11 @@
           <ul id="checklistItems" class="mt-2 text-xs text-slate-300 space-y-1">
             <li>• Turn off all lights.</li>
             <li>• Close all windows.</li>
+            <li>• Leave all interior doors open.</li>
             <li>• Place used towels in the Laundryroom</li>
             <li>• Leave beds unmade, our cleaning team will take care of them.</li>
             <li>• Check you haven’t forgotten chargers, clothes or personal items.</li>
-            <li>• Dispose of trash in the kitchen bin.</li>
+            <li>• Kitchen bins full? Empty them into the outdoor bins by the entrance (brown = food waste, green = everything else). Leave cans and bottles under the sink.</li>
           </ul>
         </section>
 
@@ -182,15 +189,18 @@
         checkoutText: "Checkout is by 11:00 AM. If you need a different time, please contact us in advance. We will do our best depending on cleaning schedules.",
         remoteTitle: "Garage remote: on its hook before you drive away",
         remoteText: "Hang the remote on its hook between the entrance door and the window. Check your car, pockets and luggage. A lost or unreturned remote costs <strong>1,000 SEK (€100)</strong> to replace and program a new one.",
+        doorsTitle: "Leave all interior doors open",
+        doorsText: "The heat pump warms the whole house through open doors. Behind closed doors the rooms get cold and damp, so please leave every interior door open when you go.",
         checklistTitle: "Before you leave, quick checklist",
         checklistItems: [
           "Turn off all lights.",
           "Close all windows.",
+          "Leave all interior doors open.",
           "Place used towels in the laundry room.",
           "Make sure the sauna is switched off after use.",
           "Leave beds unmade, our cleaning team will take care of them.",
           "Check you haven’t forgotten chargers, clothes or personal items.",
-          "Dispose of trash in the kitchen bin under the sink."
+          "Kitchen bins full? Empty them into the outdoor bins by the entrance (brown = food waste, green = everything else). Leave cans and bottles under the sink."
         ],
         lockTitle: "How to lock the house when leaving",
         lockIntro: "After completing your checkout checklist and stepping outside, please follow these steps to lock the door:",
@@ -223,15 +233,18 @@
         checkoutText: "Der Check-out ist bis 11:00 Uhr. Wenn Sie eine andere Zeit benötigen, kontaktieren Sie uns bitte im Voraus. Wir tun unser Bestes, abhängig vom Reinigungsplan.",
         remoteTitle: "Garagenfernbedienung: vor der Abfahrt an den Haken",
         remoteText: "Hängen Sie die Fernbedienung an ihren Haken zwischen Eingangstür und Fenster. Prüfen Sie Auto, Taschen und Gepäck. Eine verlorene oder nicht zurückgegebene Fernbedienung kostet <strong>1.000 SEK (100 €)</strong> für Ersatz und Programmierung einer neuen.",
+        doorsTitle: "Lassen Sie alle Innentüren offen",
+        doorsText: "Die Wärmepumpe heizt das ganze Haus über offene Türen. Hinter geschlossenen Türen werden die Räume kalt und feucht. Bitte lassen Sie beim Gehen alle Innentüren offen.",
         checklistTitle: "Bevor Sie gehen, kurze Checkliste",
         checklistItems: [
           "Schalten Sie alle Lichter aus.",
           "Schließen Sie alle Fenster.",
+          "Lassen Sie alle Innentüren offen.",
           "Legen Sie benutzte Handtücher in die Waschküche.",
           "Stellen Sie sicher, dass die Sauna nach der Nutzung ausgeschaltet ist.",
           "Sie müssen die Betten nicht machen, unser Reinigungsteam kümmert sich darum.",
           "Prüfen Sie, dass Sie keine Ladegeräte, Kleidung oder persönlichen Gegenstände vergessen haben.",
-          "Entsorgen Sie den Müll im Küchenabfalleimer unter der Spüle."
+          "Küchenbehälter voll? Leeren Sie sie in die Tonnen draußen am Eingang (braun = Essensreste, grün = alles andere). Dosen und Flaschen bleiben unter der Spüle."
         ],
         lockTitle: "So verriegeln Sie das Haus beim Verlassen",
         lockIntro: "Nachdem Sie die Check-out-Checkliste erledigt haben und draußen sind, folgen Sie diesen Schritten, um die Tür zu verriegeln:",
@@ -264,15 +277,18 @@
         checkoutText: "O checkout é até 11:00. Se precisar de um horário diferente, por favor nos avise com antecedência. Faremos o possível, dependendo da agenda da equipe de limpeza.",
         remoteTitle: "Controle da garagem: no gancho antes de ir embora",
         remoteText: "Pendure o controle no gancho entre a porta de entrada e a janela. Confira o carro, os bolsos e a bagagem. A perda ou não devolução do controle custa <strong>1.000 SEK (€100)</strong> para comprar e programar um novo.",
+        doorsTitle: "Deixe todas as portas internas abertas",
+        doorsText: "A bomba de calor aquece a casa toda pelas portas abertas. Com as portas fechadas, os cômodos ficam frios e úmidos. Por favor, deixe todas as portas internas abertas ao sair.",
         checklistTitle: "Antes de sair, checklist rápido",
         checklistItems: [
           "Apague todas as luzes.",
           "Feche todas as janelas.",
+          "Deixe todas as portas internas abertas.",
           "Deixe as toalhas usadas na lavanderia.",
           "Verifique se a sauna esta desligada após o uso.",
           "Não precisa arrumar as camas, nossa equipe cuida disso.",
           "Verifique se não esqueceu carregadores, roupas ou itens pessoais.",
-          "Jogue o lixo na lixeira da cozinha, embaixo da pia."
+          "Lixeiras da cozinha cheias? Esvazie nos latões do lado de fora, na entrada (marrom = restos de comida, verde = todo o resto). Deixe latas e garrafas embaixo da pia."
         ],
         lockTitle: "Como trancar a casa ao sair",
         lockIntro: "Depois de concluir o checklist de checkout e sair da casa, siga estes passos para trancar a porta:",
@@ -306,14 +322,17 @@
         checkoutText: "Utcheckning är senast klockan 11:00. Om du behöver en annan tid, kontakta oss i förväg. Vi gör vårt bästa beroende på städningens schema.",
         remoteTitle: "Garageöppnaren: på kroken innan du åker",
         remoteText: "Häng garageöppnaren på kroken mellan entrédörren och fönstret. Kontrollera bilen, fickorna och bagaget. En borttappad eller ej återlämnad garageöppnare kostar <strong>1 000 SEK (100 €)</strong> för att köpa och programmera en ny.",
+        doorsTitle: "Lämna alla innerdörrar öppna",
+        doorsText: "Värmepumpen värmer hela huset genom öppna dörrar. Bakom stängda dörrar blir rummen kalla och fuktiga. Lämna därför alla innerdörrar öppna när du åker.",
         checklistTitle: "Innan du går, snabb checklista",
         checklistItems: [
           "Släck alla lampor.",
           "Stäng alla fönster.",
+          "Lämna alla innerdörrar öppna.",
           "Lägg använda handdukar i tvättstugan.",
           "Du behöver inte bädda sängarna, vårt städteam tar hand om det.",
           "Kontrollera att du inte har glömt laddare, kläder eller personliga saker.",
-          "Släng soporna i köksoptunnan under diskhon."
+          "Är kärlen i köket fulla? Töm dem i soptunnorna ute vid entrén (brun = matavfall, grön = allt annat). Låt burkar och flaskor stå under diskbänken."
         ],
         lockTitle: "Hur du låser huset när du går",
         lockIntro: "När du har gjort klart din checklista och gått ut, följ dessa steg för att låsa dörren:",
@@ -347,14 +366,17 @@
         checkoutText: "El checkout es hasta las 11:00. Si necesitas otro horario, por favor contáctanos con antelación. Haremos lo posible según el horario del equipo de limpieza.",
         remoteTitle: "Mando del garaje: en su gancho antes de irte",
         remoteText: "Cuelga el mando en el gancho entre la puerta de entrada y la ventana. Revisa el coche, los bolsillos y el equipaje. Un mando perdido o no devuelto cuesta <strong>1.000 SEK (100 €)</strong> para comprar y programar uno nuevo.",
+        doorsTitle: "Deja abiertas todas las puertas interiores",
+        doorsText: "La bomba de calor calienta toda la casa a través de las puertas abiertas. Con las puertas cerradas, las habitaciones se quedan frías y húmedas. Por favor, deja abiertas todas las puertas interiores al salir.",
         checklistTitle: "Antes de salir, lista rápida",
         checklistItems: [
           "Apaga todas las luces.",
           "Cierra todas las ventanas.",
+          "Deja abiertas todas las puertas interiores.",
           "Deja las toallas usadas en el Lavadero.",
           "No es necesario hacer las camas, nuestro equipo se encarga.",
           "Comprueba que no has olvidado cargadores, ropa u objetos personales.",
-          "Tira la basura en el bote de la cocina bajo el fregadero."
+          "¿Cubos de la cocina llenos? Vacíalos en los contenedores de fuera, junto a la entrada (marrón = restos de comida, verde = todo lo demás). Deja las latas y botellas bajo el fregadero."
         ],
         lockTitle: "Cómo cerrar la casa al salir",
         lockIntro: "Después de completar la lista de checkout y salir de la casa, sigue estos pasos para cerrar la puerta:",
@@ -394,6 +416,8 @@
 
       document.getElementById("remoteTitle").textContent = t.remoteTitle;
       document.getElementById("remoteText").innerHTML = t.remoteText;
+      document.getElementById("doorsTitle").textContent = t.doorsTitle;
+      document.getElementById("doorsText").textContent = t.doorsText;
 
       document.getElementById("checklistTitle").textContent = t.checklistTitle;
       const checklistEl = document.getElementById("checklistItems");
