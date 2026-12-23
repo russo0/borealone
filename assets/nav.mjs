@@ -1,10 +1,10 @@
 // Shared site menu. Each page keeps its own language buttons and translations;
 // this module follows <html lang> so the menu always matches the page language.
 const labels = {
-  en: { house: 'The Yellow Aurora House', chase: 'Aurora Chasing', photo: 'Aurora Photography', local: 'Things to do', media: 'Media', menu: 'Menu' },
-  sv: { house: 'The Yellow Aurora House', chase: 'Norrskensturer', photo: 'Norrskensfoto', local: 'Att göra', media: 'Media', menu: 'Meny' },
-  pt: { house: 'The Yellow Aurora House', chase: 'Caçada à Aurora', photo: 'Fotografia de Aurora', local: 'O que fazer', media: 'Mídia', menu: 'Menu' },
-  de: { house: 'The Yellow Aurora House', chase: 'Polarlichttouren', photo: 'Polarlichtfotografie', local: 'Aktivitäten', media: 'Medien', menu: 'Menü' }
+  en: { house: 'The Yellow Aurora House', chase: 'Aurora Chasing', photo: 'Aurora Photography', local: 'Things to do', media: 'Real estate photos', menu: 'Menu' },
+  sv: { house: 'The Yellow Aurora House', chase: 'Norrskensturer', photo: 'Norrskensfoto', local: 'Att göra', media: 'Fastighetsfoto', menu: 'Meny' },
+  pt: { house: 'The Yellow Aurora House', chase: 'Caçada à Aurora', photo: 'Fotografia de Aurora', local: 'O que fazer', media: 'Fotos de imóveis', menu: 'Menu' },
+  de: { house: 'The Yellow Aurora House', chase: 'Polarlichttouren', photo: 'Polarlichtfotografie', local: 'Aktivitäten', media: 'Immobilienfotos', menu: 'Menü' }
 };
 
 function apply() {
