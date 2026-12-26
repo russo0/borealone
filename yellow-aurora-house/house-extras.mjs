@@ -12,6 +12,7 @@ const photos = [
 ];
 
 const reviews = [
+  { name: 'Dang Khoa', country: 'de', date: '2026-12', lang: 'en', text: 'The house was very cozy and spacious, it has everything you could possibly need and we loved everything about it. Alex and Natalia were always there for us and available at any time.' },
   { name: 'Mikhail', country: 'de', date: '2026-09', lang: 'en', text: 'Absolutely wonderful place — it exceeded all my expectations. The house is beautiful, very cozy and thoughtfully furnished, with a warm, homelike atmosphere.' },
   { name: 'Daniel', country: 'de', date: '2026-10', lang: 'de', text: 'Ein tolles Ferienhaus, super sauber, mit Liebe eingerichtet und einfach schön. Man fühlt sich sofort angekommen.' },
   { name: 'Vibeke', country: 'no', date: '2026-10', lang: 'sv', text: 'Perfekt och mycket större och bättre än bilderna. Bra kommunikation och super service.' },
@@ -26,12 +27,14 @@ const reviewTranslations = {
     'Jörg': 'Nothing was missing, everything was very clean, the beds were made and towels were provided.'
   },
   sv: {
+    'Dang Khoa': 'Huset var väldigt mysigt och rymligt, det har allt man kan tänkas behöva och vi älskade allt med det. Alex och Natalia fanns alltid där för oss och var tillgängliga när som helst.',
     Mikhail: 'En helt underbar plats som överträffade alla mina förväntningar. Huset är vackert, mysigt och omsorgsfullt inrett, med en varm och hemtrevlig känsla.',
     Daniel: 'Ett fantastiskt fritidshus, superrent, kärleksfullt inrett och helt enkelt vackert. Man känner sig hemma direkt.',
     Niko: 'Enkel incheckning med kod och en omtänksam värd. Mycket rymligt hus. Sängkläder, kuddar och täcken av hotellstandard.',
     'Jörg': 'Ingenting saknades, allt var mycket rent, sängarna var bäddade och handdukar fanns.'
   },
   pt: {
+    'Dang Khoa': 'A casa era muito aconchegante e espaçosa, tem tudo o que você poderia precisar e nós amamos tudo nela. Alex e Natalia estavam sempre presentes e disponíveis a qualquer hora.',
     Mikhail: 'Um lugar absolutamente maravilhoso, superou todas as minhas expectativas. A casa é linda, muito aconchegante e decorada com cuidado, com um clima caloroso de lar.',
     Daniel: 'Uma ótima casa de férias, super limpa, decorada com carinho e simplesmente linda. Você se sente em casa na hora.',
     Vibeke: 'Perfeita, e muito maior e melhor do que nas fotos. Ótima comunicação e serviço excelente.',
@@ -39,6 +42,7 @@ const reviewTranslations = {
     'Jörg': 'Não faltava nada, tudo estava muito limpo, as camas estavam feitas e havia toalhas.'
   },
   de: {
+    'Dang Khoa': 'Das Haus war sehr gemütlich und geräumig, es hat alles, was man nur brauchen könnte, und wir haben alles daran geliebt. Alex und Natalia waren immer für uns da und jederzeit erreichbar.',
     Mikhail: 'Ein absolut wunderbarer Ort, der alle meine Erwartungen übertroffen hat. Das Haus ist schön, sehr gemütlich und liebevoll eingerichtet, mit einer warmen, wohnlichen Atmosphäre.',
     Vibeke: 'Perfekt und viel größer und schöner als auf den Bildern. Gute Kommunikation und super Service.',
     Niko: 'Einfacher Check-in mit Code und ein fürsorglicher Gastgeber. Sehr geräumiges Haus. Bettwäsche, Kissen und Decken in Hotelqualität.'
